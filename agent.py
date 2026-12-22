@@ -30,6 +30,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{}:generateConten
 COMPOSIO = "https://docs.composio.dev/toolkits/managed-auth"
 MAX_ROUNDS = 4
 MAX_PAGES = 10
+MIN_PAGES = 6  # Light models like to stop early, so keep going until this many pages are open.
 PER_ROUND = 4
 
 CHOOSE = """You research what a developer must do to set up their own OAuth app with a provider, so that the developer's users can connect their accounts.
@@ -204,6 +205,11 @@ def describe(app, pages, failed):
     left = [f"{u} | {label}" for u, label in links.items() if same_page(u) not in seen and useful.search(u + label)]
     if left:
         parts.append("Links on the opened pages:\n" + "\n".join(left[:250]))
+    if 0 < len(pages) < MIN_PAGES:
+        parts.append(
+            "It is too early to stop. Set done to false and choose more pages, first any that could cover getting an app "
+            "approved, reviewed or published, and limits on apps that are not approved yet."
+        )
     parts.append(f"You may open up to {min(PER_ROUND, MAX_PAGES - len(pages))} pages now.")
     return "\n\n".join(parts)
 
@@ -224,7 +230,7 @@ def research(app, progress):
             except ValueError:
                 pass  # Not a usable address.
         urls = list(fresh.values())[: min(PER_ROUND, MAX_PAGES - len(pages))]
-        if choice["done"] and pages or not urls:
+        if choice["done"] and len(pages) >= MIN_PAGES or not urls:
             break
         for url, result in open_pages(urls, progress):
             if isinstance(result, web.PageError):

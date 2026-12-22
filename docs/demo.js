@@ -11,5 +11,5 @@ form.addEventListener('submit', event => {
   if (match) { location.href = match.href; return; }
   document.getElementById('progress').hidden = false;
   document.getElementById('status').textContent =
-    "We don't have a guide for this app, and live research is turned off in this demo.";
+    "We don't have a guide for this app, and this copy can't research new ones. Use the live site linked above.";
 });

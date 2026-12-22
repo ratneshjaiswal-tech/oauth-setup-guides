@@ -38,6 +38,7 @@ We ran the agent with Gemini's free plan on 22 December 2026.
 | Notion | Guide written. All 16 sourced statements matched. |
 | hubspot.com | Guide written in under 2 minutes by a fallback model, because the main one had reached its daily limit. All 15 sourced statements matched, but it did not find HubSpot's marketplace review page. |
 | Asana | Guide written in just over 2 minutes by a fallback model, started from the website's search box. All 14 sourced statements matched, and it found the review time. |
+| Dropbox, on the live site | Guide written in under 2 minutes. All 13 sourced statements matched, but the agent read only 4 of Dropbox's pages and missed its main approval rule: after 50 users, an app has two weeks to get production approval. The guide did say it could not find the review process. |
 | Zzqflorbix (made up) | The agent said it could not tell which app was meant |
 
 For Calendly and Notion we compared some main statements with the pages ourselves: single redirect address, credentials shown once, the limit of 8 token requests a minute, single-use refresh tokens, installation scope that can't be changed, and the 5 to 10 business day Marketplace reply. They matched.
@@ -47,6 +48,7 @@ What we corrected after these runs:
 - The agent wrote about a deadline of 31 August 2026 as if it were still ahead. It is now told today's date.
 - It used internal page codes such as `p7` in the text. It now uses page titles.
 - For HubSpot it stopped before looking for the marketplace review page. It is now told to try each topic before stopping.
+- For Dropbox it stopped after four pages. The code now makes it keep looking until at least six pages are open, starting with approval and review pages.
 - One Gemini model often gave no answer, so the first attempts were slow or failed. We removed that model and added others to fall back on.
 
 ## Zoom sample

@@ -41,7 +41,7 @@ def difficulty(guide):
 
 
 LIVE = "If we don't have it, an agent reads the provider's docs and writes one. This can take a few minutes."
-DEMO = "Live research is turned off in this demo, so only the guides below will open. The agent wrote the Calendly and Notion guides live."
+DEMO = "This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote the Calendly and Notion guides live."
 
 
 def home_page(library, generated, demo=False):

@@ -2,11 +2,15 @@
 
 A website that tells developers how to set up a provider's OAuth app and get it approved: how hard it is, how long it takes, what can block them, and which steps need a person.
 
-**Demo:** https://ratneshjaiswal-tech.github.io/oauth-setup-guides/
+**Live site, with the agent:** https://oauth-setup-guides-jt1l.onrender.com
 
-It has ready guides for GitHub, Slack, Gmail, LinkedIn and Zoom, plus Calendly and Notion guides that the agent wrote live. For any other app, the full version has an AI agent that researches it and writes a guide with its own link.
+It runs on a free host and sleeps after 15 minutes without visitors, so the first page can take about a minute to open.
 
-**Status:** the ready guides and live research both work. **Live research is turned off in the GitHub Pages demo**, because GitHub Pages can't run it. We ran the agent on a computer with Gemini's free plan; `CHECKS.md` has the results. The Zoom guide is a sample in the agent's format: it was prepared ahead of time with an AI assistant, then checked with the agent's own quote-checking code. We registered one real OAuth app, on GitHub, and stopped at its permission screen. No other guide has been tested on a real provider account.
+**Backup copy, ready guides only:** https://ratneshjaiswal-tech.github.io/oauth-setup-guides/
+
+It has ready guides for GitHub, Slack, Gmail, LinkedIn and Zoom, plus Calendly and Notion guides that the agent wrote live. For any other app, an AI agent researches it and writes a guide with its own link.
+
+**Status:** the ready guides and live research both work. `CHECKS.md` has the results of the agent's runs. The Zoom guide is a sample in the agent's format: it was prepared ahead of time with an AI assistant, then checked with the agent's own quote-checking code. We registered one real OAuth app, on GitHub, and stopped at its permission screen. No other guide has been tested on a real provider account.
 
 ## Run it
 
@@ -18,7 +22,7 @@ python server.py --demo     # ready guides only, no key needed
 
 To turn on live research, create a free Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey), set it as `GEMINI_API_KEY`, and run `python server.py`. Then open http://127.0.0.1:8780.
 
-Run the tests with `python -m unittest`. They need no key. The GitHub Pages demo is in `docs/`; run `python build_site.py` to rebuild it after changing a guide.
+Run the tests with `python -m unittest`. They need no key. The GitHub Pages copy is in `docs/`; run `python build_site.py` to rebuild it after changing a guide.
 
 To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret settings. `PORT` and `DAILY_LIMIT` (new guides per day, default 20) are optional.
 
@@ -35,7 +39,7 @@ To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret se
 | `web.py` | Opens public web pages safely |
 | `render.py` | Page layout |
 | `guides/data/` | Ready guides |
-| `docs/` | The GitHub Pages demo |
+| `docs/` | The GitHub Pages copy |
 | `CHECKS.md` | What was checked, corrected and not verified |
 
 ## Key decisions
@@ -54,6 +58,6 @@ To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret se
 - Without web search, the agent can miss pages that the provider's docs don't link to. It can't read PDFs or pages that need a login or JavaScript.
 - The free AI limit allows only a limited number of new guides a day. When the service is busy, a guide can take several minutes or fail with a message to try again.
 - On Gemini's free plan, Google may use what is sent to it. The agent sends only the app name and public pages. Google's terms require a paid plan if the site is offered to users in the EEA, Switzerland or the UK.
-- Generated guides are stored as files. On a host that clears its disk, their links stop working after a restart.
+- Generated guides are stored as files. The free host clears them when the site sleeps or restarts, so their links stop working. The ready guides stay.
 - Guides do not update themselves. Each one shows the date its sources were read.
 - Anyone who can open the site can start a new guide. Only two run at once, and there is a daily limit, but there are no user accounts.

@@ -86,6 +86,7 @@ class AgentTests(unittest.TestCase):
     def test_agent_sees_links_and_failures_from_the_last_round(self):
         self.make()
         self.assertIn(URL + "/scopes | Scopes", self.prompts[1])
+        self.assertIn("too early to stop", self.prompts[1])
         self.assertNotIn("Careers", self.prompts[1])
         self.assertIn("https://broken.example.com/ (404)", self.prompts[1])
 
@@ -232,7 +233,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(self.call("/api/guides", {"app": "New"})[0], 503)
         self.assertEqual(server.jobs, {})
         self.assertEqual(self.call("/api/guides", {"app": "zoom.us"})[0], 200)
-        self.assertIn("turned off in this demo", self.call("/")[1])
+        self.assertIn("only opens the guides below", self.call("/")[1])
 
     def test_bad_requests_and_the_daily_limit(self):
         for body in ({"app": ""}, {"app": "x" * 81}, {"app": 5}, {}, []):
