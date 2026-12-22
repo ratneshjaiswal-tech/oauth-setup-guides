@@ -1,0 +1,302 @@
+{
+  "slug": "spotify",
+  "name": "Spotify",
+  "lead": "Setting up a Personal Spotify app is quick if it is only for you and up to five allowlisted users. Opening the app to all Spotify users requires moving to the Business tier, where verification and approval decide the wait and no published review time was found.",
+  "wait": {
+    "text": "No review time published for Business access, which you need to reach all users"
+  },
+  "checked": "22 December 2026",
+  "generated": {
+    "pages_read": 8,
+    "claimed": 18,
+    "matched": 18
+  },
+  "sources": {
+    "p2": [
+      "Apps | Spotify for Developers",
+      "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+    ],
+    "p3": [
+      "Scopes | Spotify for Developers",
+      "https://developer.spotify.com/personal/documentation/web-api/concepts/scopes"
+    ],
+    "p4": [
+      "Authorization | Spotify for Developers",
+      "https://developer.spotify.com/personal/documentation/web-api/concepts/authorization"
+    ],
+    "p5": [
+      "Access tiers | Spotify for Developers",
+      "https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers"
+    ],
+    "p6": [
+      "Spotify Developer Policy | Spotify for Developers",
+      "https://developer.spotify.com/personal/documentation/policy"
+    ],
+    "composio": [
+      "Managed OAuth apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Medium overall, or Easy for a personal test app. Registering a Personal app takes only a few form fields, while shipping to everyone adds Business verification, OAuth security checks, and policy rules.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "Create a new app in the Developer Dashboard with a name, description, and at least one redirect URI. New apps start on the Personal tier, and your account needs Spotify Premium to use the Web API.",
+      "status": "source",
+      "src": [
+        "p2",
+        "p5"
+      ]
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "Spotify uses OAuth 2.0 with three flows: **Client Credentials** for public catalog data, **Authorization Code** for server apps, and **Authorization Code with PKCE** for browser, mobile, or desktop apps that cannot keep a secret private. You must also check the `state` parameter on callback and handle 1-hour access tokens and expiring refresh tokens.",
+      "status": "source",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "label": "Provider review",
+      "text": "Personal apps do not describe a review step. To reach all Spotify users, you must apply for Business access with a registered business, verification, and integration approval; no published review time was found, and Spotify makes no guarantees on processing times.",
+      "status": "source",
+      "src": [
+        "p5",
+        "p6"
+      ]
+    },
+    {
+      "label": "Customer approval",
+      "text": "On the Personal tier, only the app owner and allowlisted users in **User Management** can sign in. Each user approves the requested scopes on Spotify's authorization page and receives an access token only after approving.",
+      "status": "source",
+      "src": [
+        "p4",
+        "p5"
+      ]
+    }
+  ],
+  "alert": {
+    "title": "Things that can surprise or block you",
+    "items": [
+      {
+        "text": "**Personal tier limits and missing profile fields.** Personal apps are for non-commercial use, require Spotify Premium on the owner account, and never receive email, country, subscription, or explicit-content data from `user-read-email` or `user-read-private`.",
+        "status": "source",
+        "src": [
+          "p2",
+          "p3"
+        ]
+      },
+      {
+        "text": "**Strict prohibitions in the updated Developer Policy.** Effective 7 January 2027, the Spotify Developer Policy forbids building an agent or assistant (including any AI agent or AI assistant), games, voice or gesture control, and using Spotify Content to train or ingest into machine learning or AI models.",
+        "status": "source",
+        "src": [
+          "p6"
+        ]
+      },
+      {
+        "text": "**Hard 6-month refresh token limit on some apps.** On apps that show a **Refresh token lifetime** in the Dashboard, refresh tokens expire 6 months after authorization even if used regularly. You must ask users to sign in again when it runs out.",
+        "status": "source",
+        "src": [
+          "p4"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "**Composio does not offer a managed Spotify app.** On Composio's Managed OAuth apps page, Spotify is listed under **Bring your own OAuth app**, not **Composio-managed OAuth available**. If you use Composio, register your own Spotify OAuth app and supply its Client ID and Client Secret.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    },
+    {
+      "text": "**Stay on the Personal tier for small, private projects.** Register a Personal app when you are building for yourself or a personal, non-commercial project with only a handful of allowlisted users.",
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    },
+    {
+      "text": "**Apply for the Business tier for a public product.** Move to Business when you want to add Spotify features to a product offered to all Spotify users and you have a registered business ready for verification.",
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your Spotify account and requirements",
+      "body": [
+        "Link your developer account to a Spotify account, and make sure the email address on your developer account is actively monitored. Spotify may restrict or remove access if it cannot contact you.",
+        "Confirm the owner account has **Spotify Premium**, which is required to use the Web API. Use a separate Client ID for each Spotify app you build, and keep your app name clear of `Spot` and `Wrapped`."
+      ],
+      "status": "source",
+      "src": [
+        "p6",
+        "p2"
+      ]
+    },
+    {
+      "title": "Create your app in the Developer Dashboard",
+      "body": [
+        "Open your **Dashboard** and click **Create app**. You can create up to 25 apps per developer account, and each new app starts on the **Personal** tier.",
+        "Fill in **App name** and **App description** (users see both when authorizing your app), add at least one **Redirect URI**, accept the Developer Terms of Service and Design Guidelines, and click **Save**."
+      ],
+      "status": "source",
+      "src": [
+        "p2",
+        "p5"
+      ]
+    },
+    {
+      "title": "Copy your Client ID and Client Secret",
+      "body": [
+        "After saving, the app overview page opens. Copy your **Client ID** (used by every authorization flow) and click **View client secret** if you need the **Client Secret** for the Authorization Code or Client Credentials flows.",
+        "Store the Client Secret safely on your server and never put it in browser code, mobile bundles, public repositories, or URLs. If it leaks, click **Rotate client secret** on the app overview page right away."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Configure Basic Information and Redirect URIs",
+      "body": [
+        "On your app page in the Dashboard, go to **Basic Information** and click **Edit** next to **App details**. Add a domain or URL to **Website** so users can learn about your app.",
+        "Under **Redirect URIs**, enter every exact callback address Spotify may send users back to, such as `https://example.com/callback`, `http://127.0.0.1:8000/callback`, or `my-app-login://callback`. For mobile apps, fill in **Android packages** or **iOS app bundles**, then click **Save**."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Add test users in User Management",
+      "body": [
+        "Open **User Management** on the app overview page to add the Spotify accounts allowed to test your Personal app. Keep in mind that the **Access tiers** page allows the owner plus up to five other users, while the **Apps** page says up to five allowlisted users.",
+        "Check **Web API tier** on the app overview page so you read the matching documentation and limits for your app."
+      ],
+      "status": "source",
+      "src": [
+        "p5",
+        "p2"
+      ]
+    },
+    {
+      "title": "Pick your OAuth flow and minimal scopes",
+      "body": [
+        "Use **Authorization Code** when your server can keep the Client Secret private. Use **Authorization Code with PKCE** for browser-only, mobile, or desktop apps. Use **Client Credentials** only for public catalog data when you can keep the secret on a server (it uses no scopes).",
+        "Request only the Web API scopes your app needs—for example `playlist-read-private`, `playlist-modify-public`, `user-read-playback-state`, or `user-library-read`. Do not request `user-read-email` or `user-read-private` on a Personal app expecting that data."
+      ],
+      "status": "source",
+      "src": [
+        "p4",
+        "p3"
+      ]
+    },
+    {
+      "title": "Verify state, handle token lifetimes, and support disconnecting",
+      "body": [
+        "For both Authorization Code flows, generate a random `state` string, save it with the sign-in, send it in the authorization request, and reject the callback if the returned `state` does not match. Do this even when using PKCE.",
+        "Plan for access tokens to expire after 1 hour (`401` on API calls) and check **Refresh token lifetime** on your app page in the Dashboard for any 6-month limit. Also provide a privacy policy and an easy way for users to disconnect Spotify, deleting their personal data within five days."
+      ],
+      "status": "source",
+      "src": [
+        "p4",
+        "p6"
+      ]
+    },
+    {
+      "title": "Apply for Business access if launching to everyone",
+      "body": [
+        "If your app is for customers outside the Personal tier limit, select the app in the Developer Dashboard and apply for Business access. Provide your company details for verification, and describe your integration and the permissions it needs.",
+        "Track the review status in the Developer Dashboard. Your app stays on its current tier while the application is under review, and there is no published processing time."
+      ],
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "Spotify shows an error page and never redirects back to your app.",
+      "why": "Your Client ID is invalid, or the redirect URI is missing or does not match one registered in the Dashboard.",
+      "do": "Double-check your Client ID and verify the exact callback URL under **Basic Information** > **Redirect URIs** in your app settings.",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "see": "Your callback URL receives `error=access_denied`, `invalid_scope`, or `server_error`.",
+      "why": "The user declined permission (`access_denied`), you asked for an invalid scope (`invalid_scope`), or Spotify hit an internal error (`server_error`).",
+      "do": "Check your scope names against the **Scopes** documentation, handle declined logins gracefully, and ask users to try again after a `server_error`.",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "see": "The token endpoint returns `invalid_grant`.",
+      "why": "The authorization code expired or was already used, or the refresh token expired (for example after 6 months) or was revoked.",
+      "do": "Do not retry a failed refresh request. Discard the stored tokens and send the user through the authorization flow again.",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "see": "The token endpoint returns `invalid_client` or `unsupported_grant_type`.",
+      "why": "Your Client ID or Client Secret is wrong (`invalid_client`), or `grant_type` is missing or invalid (`unsupported_grant_type`).",
+      "do": "Verify the Client ID and current Client Secret from the app overview page (check if it was rotated), and confirm your `grant_type` parameter.",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "see": "User profiles are missing email, country, subscription, or explicit-content settings.",
+      "why": "Personal apps never receive that data, even if you request `user-read-email` or `user-read-private`.",
+      "do": "Remove dependencies on those fields while on the Personal tier, or apply for Business access if your product requires them and qualifies.",
+      "src": [
+        "p3"
+      ]
+    }
+  ],
+  "message": {
+    "title": "Message to send to whoever approves the app",
+    "text": "Hi [Name], we are setting up a Spotify OAuth integration for [App Name] so users can [short purpose, e.g. read and manage their playlists]. To move past the Personal tier (limited to testing with up to five allowlisted users), Spotify requires a Business tier application with our registered company details, verification, and a description of our integration and requested scopes ([list scopes]). Could you please confirm our business details, review our privacy policy and disconnect flow (which deletes user data within 5 days), and approve submitting the Business access request in the Spotify Developer Dashboard? Thanks!"
+  },
+  "roles": [
+    [
+      "Recommend the right OAuth flow (Authorization Code, PKCE, or Client Credentials) and the smallest set of Spotify Web API scopes.",
+      "Sign in to Spotify with a Premium account, link the developer account, and monitor the developer email address."
+    ],
+    [
+      "Draft the App name (avoiding `Spot` and `Wrapped`), App description, exact Redirect URIs, privacy policy draft, and Developer Policy compliance checklist.",
+      "Open the Developer Dashboard, click **Create app**, enter the details, accept the Developer Terms of Service and Design Guidelines, and click **Save**."
+    ],
+    [
+      "Wire up environment variable placeholders, OAuth callback handling, `state` verification, token refresh logic, and error handling for `invalid_grant`, `invalid_client`, and `401`.",
+      "Copy the **Client ID** and **Client Secret**, store the secret securely (never in public code or chat), and rotate it immediately if exposed."
+    ],
+    [
+      "Write the integration summary, scope justification, and user disconnection feature (deleting personal data within 5 days).",
+      "Add test users in **User Management**, submit registered business details for Business tier verification if needed, and track approval in the Dashboard."
+    ]
+  ],
+  "unknown": [
+    "These pages do not include the exact Spotify OAuth authorization URL, token endpoint URL, HTTP request parameters, or Redirect URI validation rules (they only link to other docs pages).",
+    "No published review timeline or detailed approval criteria are given for Business tier verification and approval.",
+    "The **Apps** page says a Personal app can have \"up to five allowlisted users,\" while the **Access tiers** page says \"The app owner and up to five other Spotify users\"—the pages do not reconcile whether the cap is five or six total.",
+    "Endpoint-level differences and exact quota or rate limit numbers between Personal and Business tiers are not included in these pages.",
+    "The pages do not state whether `user-read-email` and `user-read-private` return full profile fields on Business apps, or what refresh token lifetime applies to apps that do not display a **Refresh token lifetime** in the Dashboard.",
+    "The included **Spotify Developer Policy** takes effect on 7 January 2027 (after today, 22 December 2026), and the prior policy text is not provided for comparison—including how rules on AI agents, assistants, and tiers apply before that date."
+  ],
+  "asked_as": [
+    "spotify"
+  ]
+}

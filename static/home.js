@@ -35,7 +35,7 @@ function begin(app) {
   const from = Date.now();
   const show = () => {
     const s = Math.floor((Date.now() - from) / 1000);
-    clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} so far. Most guides take about 2 minutes.`;
+    clock.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} so far. ${s < 150 ? 'Most guides take about 2 minutes.' : 'The free AI service is slow right now. The agent is still working.'}`;
   };
   document.getElementById('stages').hidden = clock.hidden = false;
   document.body.classList.add('busy');
@@ -76,6 +76,13 @@ async function follow(job) {
     if (data.state === 'failed') return fail(data.message);
     await wait(1500);
   }
+}
+
+// A link to a guide that has been cleared brings the app's name here.
+const asked = new URLSearchParams(location.search).get('app');
+if (asked) {
+  form.app.value = asked.slice(0, 80);
+  form.app.focus();
 }
 
 form.addEventListener('submit', async event => {

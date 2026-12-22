@@ -8,7 +8,7 @@ It runs on a free host and sleeps after 15 minutes without visitors, so the firs
 
 **Backup copy, ready guides only:** https://ratneshjaiswal-tech.github.io/oauth-setup-guides/
 
-It has ready guides for GitHub, Slack, Gmail, LinkedIn and Zoom, plus Calendly and Notion guides that the agent wrote live. For any other app, an AI agent researches it and writes a guide with its own link.
+It has ready guides for GitHub, Slack, Gmail, LinkedIn and Zoom, plus Calendly, Notion, Dropbox, Spotify and Trello guides that the agent wrote live. For any other app, an AI agent researches it and writes a guide with its own link.
 
 **Status:** the ready guides and live research both work. `CHECKS.md` has the results of the agent's runs. The Zoom guide is a sample in the agent's format: it was prepared ahead of time with an AI assistant, then checked with the agent's own quote-checking code. We registered one real OAuth app, on GitHub, and stopped at its permission screen. No other guide has been tested on a real provider account.
 
@@ -58,8 +58,8 @@ To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret se
 
 - A matching quote proves the words are on the page. It does not prove the agent understood them correctly.
 - Without web search, the agent can miss pages that the provider's docs don't link to. It can't read PDFs or pages that need a login or JavaScript.
-- The free AI limit allows only a limited number of new guides a day. When the service is busy, a guide can take several minutes or fail with a message to try again.
+- The free AI limit allows only a limited number of new guides a day. When the service is busy, a guide can take several minutes (Trello took about 7) or fail with a message to try again.
 - On Gemini's free plan, Google may use what is sent to it. The agent sends only the app name and public pages. Google's terms require a paid plan if the site is offered to users in the EEA, Switzerland or the UK.
-- Generated guides are stored as files. The free host clears them when the site sleeps or restarts, so their links stop working. The ready guides stay.
+- Generated guides are stored as files. The free host clears them when the site sleeps or restarts, so an old link then shows a page that offers to write the guide again. The ready guides stay.
 - Guides do not update themselves. Each one shows the date its sources were read.
 - Anyone who can open the site can start a new guide. Only two run at once, and there is a daily limit, but there are no user accounts.

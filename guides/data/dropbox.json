@@ -1,0 +1,233 @@
+{
+  "slug": "dropbox",
+  "name": "Dropbox",
+  "lead": "**Setting up a Dropbox OAuth app** is easy for development, but your review timeline depends on reaching 50 linked users.",
+  "wait": {
+    "text": "No review time published. Once 50 users are linked, you have two weeks to get approved."
+  },
+  "checked": "22 December 2026",
+  "generated": {
+    "pages_read": 6,
+    "claimed": 14,
+    "matched": 14
+  },
+  "sources": {
+    "p2": [
+      "OAuth | Dropbox API Documentation",
+      "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+    ],
+    "p3": [
+      "DBX Platform developer guide | Dropbox API Documentation",
+      "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    ],
+    "p4": [
+      "Authentication Types | Dropbox API Documentation",
+      "https://docs.dropboxapi.com/dropbox-api/docs/auth-types"
+    ],
+    "composio": [
+      "Managed OAuth apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Easy to set up in development mode using standard OAuth 2.0 flows.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "Register your application in the Developer Console to choose permissions and obtain an app key and secret.",
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "Your application directs users to authorize on dropbox.com and exchanges the authorization code for an access token.",
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "label": "Provider review",
+      "text": "Your application is reviewed after linking 50 users when applying for production status. No published review time was found.",
+      "status": "source",
+      "src": [
+        "p3"
+      ]
+    },
+    {
+      "label": "Customer approval",
+      "text": "End users must sign into dropbox.com to grant your app permission to access their account data.",
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    }
+  ],
+  "alert": {
+    "title": "Important rules and potential blockers",
+    "items": [
+      {
+        "text": "Once your app links 50 users, you have two weeks to receive production status approval before user linking is frozen.",
+        "status": "source",
+        "src": [
+          "p3"
+        ]
+      },
+      {
+        "text": "You cannot change the name of your app after it gets approved for production status.",
+        "status": "source",
+        "src": [
+          "p3"
+        ]
+      },
+      {
+        "text": "You must include `token_access_type=offline` on your authorization URL to receive a refresh token.",
+        "status": "source",
+        "src": [
+          "p2"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "Use a Composio-managed app if you want to skip registering an OAuth app and managing client credentials.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    },
+    {
+      "text": "Register your own OAuth app if you need custom app branding, custom permissions, or direct control over production status.",
+      "status": "estimate"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create your app in the Developer Console",
+      "body": [
+        "Go to the Developer Console to register a new Dropbox app. Choose your desired content access level, such as App folder or Full Dropbox."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Configure permissions and settings",
+      "body": [
+        "Select the OAuth scopes your app requires on the Permissions tab and click Save changes in the page header. Under Redirect URIs in the OAuth 2 section of the Settings tab, add your redirect URIs."
+      ],
+      "status": "source",
+      "src": [
+        "p3"
+      ]
+    },
+    {
+      "title": "Direct users to the authorization URL",
+      "body": [
+        "Redirect users to `https://www.dropbox.com/oauth2/authorize` with your `client_id`, `response_type=code`, and `redirect_uri`. Include `token_access_type=offline` if your app needs background access."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Exchange authorization code for tokens",
+      "body": [
+        "After the user authorizes the app, Dropbox redirects to your URI with an authorization code. Send a POST request to `https://api.dropboxapi.com/oauth2/token` with your `client_secret` to obtain an access token."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Use refresh tokens for offline access",
+      "body": [
+        "When an access token expires, call `https://api.dropboxapi.com/oauth2/token` with `grant_type=refresh_token` and your saved `refresh_token` to get a new short-lived access token."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Apply for production status",
+      "body": [
+        "Add an app icon on the Branding tab. Once your app links 50 users, go to the App configuration section on the Settings tab and click Apply for production."
+      ],
+      "status": "source",
+      "src": [
+        "p3"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "API requests return `401` error",
+      "why": "The short-lived access token has expired.",
+      "do": "Call `/oauth2/token` with `grant_type=refresh_token` and your stored refresh token to obtain a new access token.",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "see": "API requests return `401 Member ID doesn’t exist on the team.`",
+      "why": "The team member ID supplied in the `Dropbox-API-Select-User` header is invalid or missing.",
+      "do": "Verify and provide a valid target team member ID in the `Dropbox-API-Select-User` header.",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "see": "App is frozen and cannot link new Dropbox users",
+      "why": "The app linked 50 users and two weeks passed without receiving production status approval.",
+      "do": "Submit your production status application from the App configuration section of the Settings tab in the Developer Console.",
+      "src": [
+        "p3"
+      ]
+    },
+    {
+      "see": "Generate access token button is disabled",
+      "why": "The app uses team scopes and your account is not a team admin.",
+      "do": "Sign in with a team admin account or use standard OAuth flow for testing.",
+      "src": [
+        "p2"
+      ]
+    }
+  ],
+  "message": {
+    "title": "App authorization request",
+    "text": "Hello, our Dropbox OAuth application setup is ready for testing. Please log in to Dropbox and grant authorization when prompted so we can finish integration testing."
+  },
+  "roles": [
+    [
+      "Create app in Developer Console, configure scopes, set redirect URIs, and write authorization exchange code.",
+      "Sign into Dropbox account, accept terms and conditions, and submit production status requests."
+    ],
+    [
+      "Construct authorization URLs and handle code exchange requests.",
+      "Sign into dropbox.com to authorize app permissions when prompted."
+    ],
+    [
+      "Store client secrets and refresh tokens securely.",
+      "Keep client secrets and credentials confidential."
+    ]
+  ],
+  "unknown": [
+    "The average turnaround time for production status approval review.",
+    "Whether specific permissions or scopes require extra approval criteria beyond 50 linked users.",
+    "Exact API rate limit thresholds in development versus production status.",
+    "The exact standard lifetime duration in seconds of short-lived access tokens."
+  ],
+  "asked_as": [
+    "dropbox"
+  ]
+}

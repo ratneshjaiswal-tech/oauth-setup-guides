@@ -118,12 +118,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, {**job, "log": list(job["log"])}, "application/json")
             return self.reply(404, {"message": "Unknown job"}, "application/json")
         match = re.fullmatch(r"/guide/([a-z0-9-]+)(\.json)?", path)
-        guide = match and {**load(GENERATED), **load(LIBRARY)}.get(match[1])
+        library = load(LIBRARY)
+        guide = match and {**load(GENERATED), **library}.get(match[1])
         if guide and match[2]:
             return self.reply(200, guide, "application/json")
         if guide:
-            return self.reply(200, render.guide_page(guide))
-        return self.reply(404, render.missing_page())
+            return self.reply(200, render.guide_page(guide, guide["slug"] not in library))
+        return self.reply(404, render.missing_page(match[1] if match else ""))
 
     def do_POST(self):
         def answer(status, **body):

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropbox OAuth app setup guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<article data-slug="dropbox">
+<div class="dark">
+<nav class="wrap"><a href="index.html">All guides</a><button type="button" class="quiet" id="copy">Copy link</button></nav>
+<div class="wrap top">
+<h1>Set up an OAuth app for Dropbox</h1>
+<p class="lead"><b>Setting up a Dropbox OAuth app</b> is easy for development, but your review timeline depends on reaching 50 linked users.</p>
+<p class="soft">An agent wrote this on 22 December 2026. Nobody has reviewed it, and no step has been tested. The agent opened 6 pages. 14 of 14 sourced statements were matched to text on the page they cite.</p>
+
+</div>
+</div>
+<div class="wrap light">
+<p class="key"><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
+<dl>
+<dt>Difficulty</dt><dd>Easy to set up in development mode using standard OAuth 2.0 flows. <span class="tag est">Estimate</span> </dd>
+<dt>Creating the app</dt><dd>Register your application in the Developer Console to choose permissions and obtain an app key and secret. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></dd>
+<dt>Writing the sign-in code</dt><dd>Your application directs users to authorize on dropbox.com and exchanges the authorization code for an access token. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></dd>
+<dt>Provider review</dt><dd>Your application is reviewed after linking 50 users when applying for production status. No published review time was found. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></dd>
+<dt>Customer approval</dt><dd>End users must sign into dropbox.com to grant your app permission to access their account data. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></dd>
+</dl>
+<div class="alert"><h3>Important rules and potential blockers</h3><p>Once your app links 50 users, you have two weeks to receive production status approval before user linking is frozen. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></p>
+<p>You cannot change the name of your app after it gets approved for production status. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></p>
+<p>You must include <code>token_access_type=offline</code> on your authorization URL to receive a refresh token. <span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></p></div>
+<h2>First, do you need your own app?</h2>
+<ul>
+<li>Use a Composio-managed app if you want to skip registering an OAuth app and managing client credentials. <span class="tag src">Source</span> <a href="https://docs.composio.dev/toolkits/managed-auth">Managed OAuth apps</a></li>
+<li>Register your own OAuth app if you need custom app branding, custom permissions, or direct control over production status. <span class="tag est">Estimate</span> </li>
+</ul>
+<h2>Steps</h2>
+<p class="soft">Ticks are saved in this browser only.</p>
+<ol class="steps">
+<li><input type="checkbox" id="s1"><div><h3><label for="s1">1. Create your app in the Developer Console</label></h3><p>Go to the Developer Console to register a new Dropbox app. Choose your desired content access level, such as App folder or Full Dropbox.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></div></li>
+<li><input type="checkbox" id="s2"><div><h3><label for="s2">2. Configure permissions and settings</label></h3><p>Select the OAuth scopes your app requires on the Permissions tab and click Save changes in the page header. Under Redirect URIs in the OAuth 2 section of the Settings tab, add your redirect URIs.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></div></li>
+<li><input type="checkbox" id="s3"><div><h3><label for="s3">3. Direct users to the authorization URL</label></h3><p>Redirect users to <code>https://www.dropbox.com/oauth2/authorize</code> with your <code>client_id</code>, <code>response_type=code</code>, and <code>redirect_uri</code>. Include <code>token_access_type=offline</code> if your app needs background access.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></div></li>
+<li><input type="checkbox" id="s4"><div><h3><label for="s4">4. Exchange authorization code for tokens</label></h3><p>After the user authorizes the app, Dropbox redirects to your URI with an authorization code. Send a POST request to <code>https://api.dropboxapi.com/oauth2/token</code> with your <code>client_secret</code> to obtain an access token.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></div></li>
+<li><input type="checkbox" id="s5"><div><h3><label for="s5">5. Use refresh tokens for offline access</label></h3><p>When an access token expires, call <code>https://api.dropboxapi.com/oauth2/token</code> with <code>grant_type=refresh_token</code> and your saved <code>refresh_token</code> to get a new short-lived access token.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></div></li>
+<li><input type="checkbox" id="s6"><div><h3><label for="s6">6. Apply for production status</label></h3><p>Add an app icon on the Branding tab. Once your app links 50 users, go to the App configuration section on the Settings tab and click Apply for production.</p><span class="tag src">Source</span> <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></div></li>
+</ol>
+<h2>If you get stuck</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
+<tr><td>API requests return <code>401</code> error</td><td>The short-lived access token has expired.</td><td>Call <code>/oauth2/token</code> with <code>grant_type=refresh_token</code> and your stored refresh token to obtain a new access token. <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></td></tr>
+<tr><td>API requests return <code>401 Member ID doesn’t exist on the team.</code></td><td>The team member ID supplied in the <code>Dropbox-API-Select-User</code> header is invalid or missing.</td><td>Verify and provide a valid target team member ID in the <code>Dropbox-API-Select-User</code> header. <a href="https://docs.dropboxapi.com/dropbox-api/docs/auth-types">Authentication Types | Dropbox API Documentation</a></td></tr>
+<tr><td>App is frozen and cannot link new Dropbox users</td><td>The app linked 50 users and two weeks passed without receiving production status approval.</td><td>Submit your production status application from the App configuration section of the Settings tab in the Developer Console. <a href="https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide">DBX Platform developer guide | Dropbox API Documentation</a></td></tr>
+<tr><td>Generate access token button is disabled</td><td>The app uses team scopes and your account is not a team admin.</td><td>Sign in with a team admin account or use standard OAuth flow for testing. <a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth">OAuth | Dropbox API Documentation</a></td></tr>
+</table></div>
+<h3 class="gap">App authorization request</h3>
+<p>"Hello, our Dropbox OAuth application setup is ready for testing. Please log in to Dropbox and grant authorization when prompted so we can finish integration testing."</p>
+<h2>Who does what</h2>
+<div class="scroll"><table>
+<tr><th>An agent can</th><th>You need to</th></tr>
+<tr><td>Create app in Developer Console, configure scopes, set redirect URIs, and write authorization exchange code.</td><td>Sign into Dropbox account, accept terms and conditions, and submit production status requests.</td></tr>
+<tr><td>Construct authorization URLs and handle code exchange requests.</td><td>Sign into dropbox.com to authorize app permissions when prompted.</td></tr>
+<tr><td>Store client secrets and refresh tokens securely.</td><td>Keep client secrets and credentials confidential.</td></tr>
+</table></div>
+<p class="soft gap">This split is our recommendation. We have not tested an agent on Dropbox's setup screens.</p>
+<h2>What we still don't know</h2>
+<ul>
+<li>The average turnaround time for production status approval review.</li>
+<li>Whether specific permissions or scopes require extra approval criteria beyond 50 linked users.</li>
+<li>Exact API rate limit thresholds in development versus production status.</li>
+<li>The exact standard lifetime duration in seconds of short-lived access tokens.</li>
+</ul>
+</div>
+</article>
+</main>
+<footer class="dark"><div class="wrap wide"><p class="soft">Made for a Composio take-home assignment. This is not an official Composio page.</p></div></footer>
+<script src="guide.js"></script>
+</body>
+</html>

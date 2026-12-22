@@ -1,0 +1,263 @@
+{
+  "slug": "trello",
+  "name": "Trello",
+  "lead": "Setting up a Trello OAuth app is medium difficulty because you must choose an auth flow, configure callbacks, and refresh short-lived OAuth 2.0 tokens. You can start building right away, while submitting a public Power-Up for directory review usually takes two or more weeks.",
+  "wait": {
+    "text": "Usually two or more weeks for a public Power-Up. We found no published time for other apps."
+  },
+  "checked": "22 December 2026",
+  "generated": {
+    "pages_read": 10,
+    "claimed": 12,
+    "matched": 12
+  },
+  "sources": {
+    "p1": [
+      "Authorization",
+      "https://developer.atlassian.com/cloud/trello/guides/rest-api/authorization/"
+    ],
+    "p4": [
+      "Managing Apps",
+      "https://developer.atlassian.com/cloud/trello/guides/power-ups/managing-apps/"
+    ],
+    "p5": [
+      "Submit Your Power-Up",
+      "https://developer.atlassian.com/cloud/trello/guides/power-ups/submitting-your-power-up/"
+    ],
+    "p6": [
+      "OAuth 2.0 Client Configuration",
+      "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-client-configuration/"
+    ],
+    "p8": [
+      "Getting Started with OAuth 2.0",
+      "https://developer.atlassian.com/cloud/trello/guides/rest-api/oauth-2-getting-started/"
+    ],
+    "composio": [
+      "Managed OAuth apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Medium. Creating the app in the admin portal is quick, but you must pick between OAuth 2.0, OAuth 1.0, or Trello's token route and handle callbacks and token refresh.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "About 10 to 15 minutes in the Trello apps admin portal to accept the Joint Development Agreement, create the app, and save callback URLs and scopes.",
+      "status": "estimate"
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "A few hours to a day to implement user authorization redirects, callback handling, token storage, and periodic refresh for OAuth 2.0.",
+      "status": "estimate"
+    },
+    {
+      "label": "Provider review",
+      "text": "No published review time or requirement was found for standalone OAuth apps; submitting a public Power-Up to the directory usually takes two or more weeks.",
+      "status": "unconfirmed"
+    },
+    {
+      "label": "Customer approval",
+      "text": "Each end user must log in and consent to grant your app access on their behalf.",
+      "status": "source",
+      "src": [
+        "p8"
+      ]
+    }
+  ],
+  "alert": {
+    "title": "Watch out for these surprises",
+    "items": [
+      {
+        "text": "**Power-Up OAuth 2.0 clients are restricted per workspace**: If your app uses Power-Up capabilities, `read:board:trello` and `write:board:trello` are always enabled, and board or workspace scopes only apply to one workspace per authorization, so users must re-authorize for each workspace. Non-Power-Up apps do not have this restriction.",
+        "status": "source",
+        "src": [
+          "p6"
+        ]
+      },
+      {
+        "text": "**You must pass the hidden refresh scope manually**: When sending users directly to `https://auth.atlassian.com/authorize`, you must include `offline_access` to get a refresh token even though it does not appear in the OAuth 2.0 settings table.",
+        "status": "source",
+        "src": [
+          "p6"
+        ]
+      },
+      {
+        "text": "**OAuth 2.0 is built for user-facing apps, not bots**: Trello OAuth 2.0 tokens expire and must be refreshed, and Trello notes it may not fit bots, automation, or server-to-server integrations that do not run for a logged-in user.",
+        "status": "source",
+        "src": [
+          "p8"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "**Use Composio's managed app** when you are connecting Trello without custom app branding and want users to authorize through Composio without registering your own OAuth app or managing a client ID and secret. Note that Trello MCP is listed under bring-your-own OAuth app on the Managed OAuth apps page.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    },
+    {
+      "text": "**Register your own app** when you are building a Power-Up, using Trello MCP, showing your own author name and support email on consent screens, or needing direct control over callback URLs, client type, and scopes.",
+      "status": "estimate"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Open the Trello apps admin portal",
+      "body": [
+        "Visit `https://trello.com/apps/admin` as described in App Admin Portal. Each app belongs to a Trello Workspace.",
+        "If this is your first time visiting the portal, fill out the Joint Development Agreement when prompted."
+      ],
+      "status": "source",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "title": "Create your app",
+      "body": [
+        "Click the \"New\" button in the top right of the admin portal. Select \"My app doesn't use Power-Up capabilities\" for a standard app, or \"My app will use Power-Up capabilities\" if you are building a Power-Up.",
+        "Fill in Name, Workspace, Email, Support Email, and Author (plus Iframe Connector URL for a Power-Up), then click \"Create\"."
+      ],
+      "status": "source",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "title": "Choose an OAuth 2.0 client security type",
+      "body": [
+        "Open your app on the Trello apps administration page and click the \"OAuth 2.0\" tab. Pick \"Public\" if you are building a front-end-only Power-Up with no backend, or \"Confidential\" if your app has a backend server.",
+        "Confidential clients receive a client secret that your backend must pass when authorizing and refreshing tokens."
+      ],
+      "status": "source",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "title": "Set callback URLs and scopes",
+      "body": [
+        "In the \"OAuth 2.0\" tab, enter at least one callback URL under a domain you control, press \"Add\", and press \"Save\". Every redirect URI you pass during sign-in must match one of these saved callback URLs.",
+        "Select the scopes your app needs in the scopes table and press \"Save\" at the bottom of the page. Power-Up apps always have `read:board:trello` and `write:board:trello` enabled, and board or workspace scopes are restricted to one workspace per authorization."
+      ],
+      "status": "source",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "title": "Implement the sign-in and refresh flow",
+      "body": [
+        "Send users to `https://auth.atlassian.com/authorize` with your chosen scopes and callback URL. Include `offline_access` in the authorization request if you call that endpoint manually and need a refresh token.",
+        "If you are building a front-end Power-Up instead, call `t.getOAuth2ApiClient().authorize()`, which passes `offline_access` for you automatically."
+      ],
+      "status": "source",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "title": "Set up an API key only if using legacy Trello Auth or OAuth 1.0",
+      "body": [
+        "If you use Trello's legacy `1/authorize` route or OAuth 1.0 instead of OAuth 2.0, open your app's \"Trello Auth\" tab and click \"Generate a new API Key\". Add your app's origins under Allowed Origins on that same tab so redirects are not blocked.",
+        "For basic OAuth 1.0, use `https://trello.com/1/OAuthGetRequestToken`, `https://trello.com/1/OAuthAuthorizeToken`, and `https://trello.com/1/OAuthGetAccessToken` along with your application secret from the \"Trello Auth\" tab."
+      ],
+      "status": "source",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "title": "Submit your Power-Up if you want a public listing",
+      "body": [
+        "If you are launching a public Power-Up, fill out all fields in the Power-Up admin portal including Support Email and Privacy Policy, ensure GDPR compliance, and submit the form at `go.trello.com/dev-support` with your Connector URL and Power-Up ID.",
+        "Trello's review team will test the Power-Up on a board, email you feedback, and agree on a launch date once changes are approved."
+      ],
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "Authorization fails because the redirect URI is rejected",
+      "why": "The redirect URI in your authorization URL does not match any callback URL saved on your OAuth 2.0 client.",
+      "do": "Open the \"OAuth 2.0\" tab for your app, add the exact callback URL under a domain you control, and click \"Save\".",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "see": "No refresh token is returned from `https://auth.atlassian.com/authorize`",
+      "why": "The special `offline_access` scope is omitted from your authorization request because it does not show up in the configuration table.",
+      "do": "Pass `offline_access` manually when hitting `https://auth.atlassian.com/authorize`, or use `t.getOAuth2ApiClient().authorize()` in a Power-Up.",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "see": "User cannot access boards or create webhooks in another workspace",
+      "why": "Power-Up OAuth 2.0 clients restrict board and workspace scopes to a single workspace per grant.",
+      "do": "Prompt the user to authorize again for the new workspace, or register a non-Power-Up app if your app needs cross-workspace access from one grant.",
+      "src": [
+        "p6"
+      ]
+    },
+    {
+      "see": "API calls return `401` with `invalid token`",
+      "why": "The user revoked your application's access in their Trello account settings or the token was deleted.",
+      "do": "Handle `401` responses gracefully and ask the user to re-authorize your application.",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "see": "Legacy `1/authorize` redirect is blocked",
+      "why": "Your API key has no allowed origins configured, or the return URL does not match an allowed origin.",
+      "do": "Visit `https://trello.com/apps/admin`, open the \"Trello Auth\" tab for your app, and add your origin such as `https://myapplication.com` or `http//localhost:3000`.",
+      "src": [
+        "p1"
+      ]
+    }
+  ],
+  "message": {
+    "title": "Message to send for app approval",
+    "text": "Hi, I am setting up a Trello integration that needs access to our Trello workspace and boards. Please sign in to Trello and approve the authorization prompt when I share the link, or add me as a collaborator on the app in `https://trello.com/apps/admin` so I can configure the OAuth 2.0 callback URLs and scopes. Let me know if you want to review the requested permissions first."
+  },
+  "roles": [
+    [
+      "Recommend whether to use a Public or Confidential OAuth 2.0 client and prepare the app name, callback URLs, and scope list.",
+      "Sign in to `https://trello.com/apps/admin`, complete the Joint Development Agreement, create the app, and manage Workspace collaborators."
+    ],
+    [
+      "Write the authorization URL builder, callback route, token refresh logic, and API calls.",
+      "Save callback URLs and scopes in the \"OAuth 2.0\" tab, copy the client secret or API key, and store secrets and tokens securely."
+    ],
+    [
+      "Check which scopes (`read:board:trello`, `write:board:trello`, `offline_access`) match your app's features.",
+      "Complete the interactive Trello login and consent screen during testing to verify permissions."
+    ],
+    [
+      "Prepare webhook signature verification code and Power-Up launch checklist items.",
+      "Fill in Privacy and Compliance fields and submit `go.trello.com/dev-support` if publishing a Power-Up."
+    ]
+  ],
+  "unknown": [
+    "Standalone integration review requirements: Submit Your Power-Up links to a separate \"Submitting Your Integration\" page not included here, so it is unknown whether non-Power-Up OAuth apps require Trello review or how long it takes.",
+    "OAuth 2.0 token endpoints and lifetimes: Getting Started with OAuth 2.0 says tokens have limited lifetimes and must be refreshed, and OAuth 2.0 Client Configuration gives `https://auth.atlassian.com/authorize`, but the token exchange URL, refresh URL, and exact lifetimes live on linked confidential-client pages not provided here.",
+    "App quotas and user caps: The pages do not state how many OAuth 2.0 apps a Workspace can create or whether unreviewed apps cap the number of connected users.",
+    "Exact API rate limit thresholds: API Introduction and Limits note that Trello enforces per-key rate limits and returns `429` errors, while the numeric limits are on a separate rate-limits page not provided here.",
+    "Active Atlassian Developer Terms and API key confidentiality conflict: Trello Developer Terms notes that the Atlassian Developer Terms replaced it and now govern Trello tools, so the current terms text is not in these pages; also, the legacy terms classify API keys as Confidential Information, whereas Authorizing With Trello's REST API and API Introduction state API keys are intended to be publicly accessible.",
+    "Composio auth scheme details for Trello vs Trello MCP: Managed OAuth apps lists Trello under Composio-managed OAuth and Trello MCP under bring-your-own OAuth app, and directs developers to check the toolkit page or API for exact `composio_managed_auth_schemes`, which is not provided here."
+  ],
+  "asked_as": [
+    "trello"
+  ]
+}

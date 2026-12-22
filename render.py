@@ -49,13 +49,15 @@ def wait(guide):
     info = guide.get("wait")
     if not info:
         return "", ""
-    weeks = "" if info["weeks"] is None else info["weeks"]
-    attributes = f' data-weeks="{weeks}" data-short="{html.escape(info["short"])}"'
+    attributes = ""
+    if "weeks" in info:  # Only these guides get a tower. An empty value means no published time.
+        weeks = "" if info["weeks"] is None else info["weeks"]
+        attributes = f' data-weeks="{weeks}" data-short="{html.escape(info["short"])}"'
     return attributes, f"<p class=\"soft\"><b>Provider review</b> {fmt(info['text'])}</p>"
 
 
 LIVE = "If we don't have it, an agent reads the provider's docs and writes one. This can take a few minutes."
-DEMO = "This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote the Calendly and Notion guides live."
+DEMO = "This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote five of the guides below live, such as Dropbox and Trello."
 
 
 def home_page(library, generated, demo=False):
@@ -130,7 +132,7 @@ def origin(guide):
     return text
 
 
-def guide_page(guide):
+def guide_page(guide, temporary=False):
     def links(keys):
         # A missing key raises KeyError, so a guide can't cite an unknown source.
         found = (guide["sources"][k] for k in keys)
@@ -143,6 +145,9 @@ def guide_page(guide):
         return f'{TAGS[item["status"]]} {links(keys)}'
 
     name = html.escape(guide["name"])
+    note = ""
+    if temporary:
+        note = '<p class="soft">This guide is stored for a short time. If its link stops working, the page will offer to write it again.</p>'
     tested = f'{TAGS["tested"]} we did this &nbsp; ' if guide.get("tested") else ""
     facts = "\n".join(f'<dt>{fmt(f["label"])}</dt><dd>{fmt(f["text"])} {proof(f)}</dd>' for f in guide["facts"])
     alert = ""
@@ -171,6 +176,7 @@ def guide_page(guide):
 <h1>Set up an OAuth app for {name}</h1>
 <p class="lead">{fmt(guide["lead"])}</p>
 <p class="soft">{html.escape(origin(guide))}</p>
+{note}
 </div>
 </div>
 <div class="wrap light">
@@ -210,8 +216,13 @@ def guide_page(guide):
     return page(f"{guide['name']} OAuth app setup guide", body, "/static/guide.js")
 
 
-def missing_page():
-    body = """<div class="dark"><div class="wrap top"><h1>We don't have that guide</h1>
-<p class="lead">Generated guides can disappear when the server restarts.</p>
-<p><a href="/">Search for the app again</a></p></div></div>"""
+def missing_page(slug=""):
+    if slug:
+        name = html.escape(slug.replace("-", " "))
+        body = f"""<div class="dark"><div class="wrap top"><h1>We don't have this guide right now</h1>
+<p class="lead">Guides written by the agent are cleared when the free server sleeps. The agent can write this one again in a few minutes.</p>
+<p><a href="/?app={html.escape(slug)}">Look up {name} again</a></p></div></div>"""
+        return page("Guide not found", body)
+    body = """<div class="dark"><div class="wrap top"><h1>We can't find that page</h1>
+<p><a href="/">See all guides</a></p></div></div>"""
     return page("Guide not found", body)

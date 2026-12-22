@@ -17,7 +17,7 @@
 <form id="search">
 <label for="app">App name or website</label>
 <div class="row"><input id="app" name="app" maxlength="80" autocomplete="off" required placeholder="Slack, or slack.com"><button>Get the guide</button></div>
-<p class="soft">This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote the Calendly and Notion guides live.</p>
+<p class="soft">This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote five of the guides below live, such as Dropbox and Trello.</p>
 </form>
 <section id="progress" hidden aria-live="polite">
 <h2 id="status"></h2>
@@ -35,11 +35,14 @@
 <div class="wrap wide light">
 <h2>Ready guides</h2>
 <ul class="guides"><li data-weeks="" data-short="No time published"><a href="calendly.html">Calendly</a><p>Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.</p><div><p class="soft"><b>Provider review</b> No review time published</p></div></li>
+<li><a href="dropbox.html">Dropbox</a><p><b>Setting up a Dropbox OAuth app</b> is easy for development, but your review timeline depends on reaching 50 linked users.</p><div><p class="soft"><b>Provider review</b> No review time published. Once 50 users are linked, you have two weeks to get approved.</p></div></li>
 <li data-weeks="0" data-short="None in our test"><a href="github.html">GitHub</a><p>Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.</p><div><p class="soft"><b>Provider review</b> None in our test. The app was created immediately.</p></div></li>
 <li data-weeks="6" data-short="Up to 6 weeks"><a href="gmail.html">Gmail</a><p>The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.</p><div><p class="soft"><b>Provider review</b> Up to 6 weeks to read email, 10 business days to only send it</p></div></li>
 <li data-weeks="" data-short="No time published"><a href="linkedin.html">LinkedIn</a><p>Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.</p><div><p class="soft"><b>Provider review</b> No review time published for company page access</p></div></li>
 <li data-weeks="2" data-short="Up to 2 weeks"><a href="notion.html">Notion</a><p>Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.</p><div><p class="soft"><b>Provider review</b> None to use OAuth, 5 to 10 business days for the Marketplace</p></div></li>
 <li data-weeks="12" data-short="Up to 12 weeks"><a href="slack.html">Slack</a><p>Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.</p><div><p class="soft"><b>Provider review</b> None for your own workspace, up to about 12 weeks for the Marketplace</p></div></li>
+<li><a href="spotify.html">Spotify</a><p>Setting up a Personal Spotify app is quick if it is only for you and up to five allowlisted users. Opening the app to all Spotify users requires moving to the Business tier, where verification and approval decide the wait and no published review time was found.</p><div><p class="soft"><b>Provider review</b> No review time published for Business access, which you need to reach all users</p></div></li>
+<li><a href="trello.html">Trello</a><p>Setting up a Trello OAuth app is medium difficulty because you must choose an auth flow, configure callbacks, and refresh short-lived OAuth 2.0 tokens. You can start building right away, while submitting a public Power-Up for directory review usually takes two or more weeks.</p><div><p class="soft"><b>Provider review</b> Usually two or more weeks for a public Power-Up. We found no published time for other apps.</p></div></li>
 <li data-weeks="" data-short="No time published"><a href="zoom.html">Zoom</a><p>Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.</p><div><p class="soft"><b>Provider review</b> No approval time published</p></div></li></ul>
 
 </div>

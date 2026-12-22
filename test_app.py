@@ -202,10 +202,15 @@ class SiteTests(unittest.TestCase):
 
     def test_every_reviewed_guide_opens(self):
         slugs = list(server.load(server.LIBRARY))
-        self.assertEqual(slugs, ["calendly", "github", "gmail", "linkedin", "notion", "slack", "zoom"])
+        self.assertEqual(slugs, ["calendly", "dropbox", "github", "gmail", "linkedin", "notion", "slack", "spotify", "trello", "zoom"])
         for slug in slugs:
             self.assertEqual(self.call(f"/guide/{slug}")[0], 200)
             self.assertIn(f"/guide/{slug}", self.call("/")[1])
+
+    def test_a_cleared_guide_offers_to_write_it_again(self):
+        status, page = self.call("/guide/monday-com")[:2]
+        self.assertEqual(status, 404)
+        self.assertIn('href="/?app=monday-com"', page)
 
     def test_known_app_opens_without_using_the_agent(self):
         for name in ("Slack", "slack.com", "https://www.slack.com/intl", " GITHUB "):
