@@ -33,6 +33,7 @@ dl{display:grid;grid-template-columns:190px 1fr;margin:28px 0 0;border-top:1px s
 dt,dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
 dt{color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:600;line-height:1.4;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.tst{background:var(--link);color:#fff}
 .src{background:var(--okbg);color:var(--ok)}
 .est{background:var(--estbg);color:var(--est)}
 .unk{background:var(--nobg);color:var(--no)}

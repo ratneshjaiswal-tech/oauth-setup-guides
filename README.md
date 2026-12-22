@@ -6,7 +6,7 @@ A website that tells developers how to set up a provider's OAuth app and get it 
 
 It has ready guides for GitHub, Slack, Gmail, LinkedIn and Zoom. For any other app, the full version has an AI agent that researches it and writes a guide with its own link.
 
-**Status:** the ready guides work. **Live research is turned off in the demo**, because it needs a paid AI API key. The agent's code is here, but it has been tested only with a stand-in for the AI, not with a live API call. The Zoom guide is a sample in the agent's format: it was prepared ahead of time with an AI assistant, then checked with the agent's own quote-checking code. No real OAuth app has been registered for any guide.
+**Status:** the ready guides work. **Live research is turned off in the demo**, because it needs a paid AI API key. The agent's code is here, but it has been tested only with a stand-in for the AI, not with a live API call. The Zoom guide is a sample in the agent's format: it was prepared ahead of time with an AI assistant, then checked with the agent's own quote-checking code. We registered one real OAuth app, on GitHub, and stopped at its permission screen. No other guide has been tested on a real provider account.
 
 ## Run it
 
@@ -45,7 +45,7 @@ To host it, set `HOST=0.0.0.0` and keep `ANTHROPIC_API_KEY` in the host's secret
 
 ## Key decisions
 
-- **Every statement shows how sure we are.** Source, Estimate or Unconfirmed. Nothing is marked as tested, because nothing has been.
+- **Every statement shows how sure we are.** Tested, Source, Estimate or Unconfirmed. Tested appears only in the GitHub guide, on the parts we did ourselves.
 - **The first four guides show different kinds of wait.** GitHub depends on customer approval, Slack on a marketplace, Gmail on the permission you choose, and LinkedIn on the product you request.
 - **Code checks the agent, not another AI.** A quote is either on the page or it isn't.
 - **Existing guides are reused.** The agent runs only for apps we don't have, which saves time and money.

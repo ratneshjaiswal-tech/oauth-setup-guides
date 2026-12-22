@@ -14,6 +14,20 @@ Checked on 22 December 2026. The ready guides were researched and written with a
 | LinkedIn | A rejected Community Management app can't reapply | Matches the review page |
 | LinkedIn | Access tokens last 60 days | Matches the OAuth and refresh token pages |
 
+## Real test: GitHub
+
+We registered a test OAuth app from a personal account and opened its permission screen.
+
+| What the guide said | What happened | Change |
+|---|---|---|
+| Review step: Unconfirmed | The app was created immediately, with no review | Now marked Tested |
+| Enter a callback URL | The form calls it "Redirect URI", allows up to 10 and has a wildcard option | **Corrected** |
+| Keep token expiry on | "Expire user access tokens" was already ticked | Added |
+| No scope means public information only | The permission screen said "Public data only" | Added |
+| Nothing about how a new app looks to users | The screen showed "Created less than a day ago" and "Fewer than 10 GitHub users" | **Added.** We had not found this in the docs |
+
+We did not create a client secret, authorize the app, exchange a code or test an organization account.
+
 ## Zoom sample
 
 We saved nine Zoom and Composio pages and ran the agent's quote-checking code on the guide. All 16 sourced statements matched text on the page they cite. This tests the checking code on real pages. It does not test the live agent.
@@ -30,7 +44,8 @@ We saved nine Zoom and Composio pages and ran the agent's quote-checking code on
 
 ## What we have not verified
 
-- Whether the providers' screens match their docs. This needs a real registration.
+- Whether the Slack, Gmail, LinkedIn and Zoom screens match their docs. We have registered an app only on GitHub.
+- GitHub's sign-in after the permission screen, and approval by an organization.
 - Any actual review or approval time.
 - How well the agent does on a real app. Its tests use made-up pages and replies.
 - Whether using Composio's approved Slack app covers a customer's own commercial product.

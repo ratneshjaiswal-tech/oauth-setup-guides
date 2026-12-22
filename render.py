@@ -3,6 +3,7 @@ import html
 import re
 
 TAGS = {
+    "tested": '<span class="tag tst">Tested</span>',
     "source": '<span class="tag src">Source</span>',
     "estimate": '<span class="tag est">Estimate</span>',
     "unconfirmed": '<span class="tag unk">Unconfirmed</span>',
@@ -82,6 +83,8 @@ def origin(guide):
             f"The agent's checking code matched {sample['matched']} of {sample['claimed']} sourced statements to text on "
             f"{sample['pages_read']} saved pages. No step has been tested."
         )
+    if guide.get("tested"):
+        return f"Sources read on {guide['checked']}. {guide['tested']}"
     if not made:
         return (
             f"Sources read on {guide['checked']}. We have not registered a real app yet, "
@@ -110,6 +113,7 @@ def guide_page(guide):
         return f'{TAGS[item["status"]]} {links(keys)}'
 
     name = html.escape(guide["name"])
+    tested = f'{TAGS["tested"]} we did this &nbsp; ' if guide.get("tested") else ""
     facts = "\n".join(f'<dt>{fmt(f["label"])}</dt><dd>{fmt(f["text"])} {proof(f)}</dd>' for f in guide["facts"])
     alert = ""
     if guide["alert"]["items"]:
@@ -124,7 +128,7 @@ def guide_page(guide):
     )
     stuck = "\n".join(
         f'<tr><td>{fmt(r["see"])}</td><td>{fmt(r["why"])}</td><td>{fmt(r["do"])} '
-        + (links(r["src"]) if r["src"] else TAGS["unconfirmed"])
+        + (links(r["src"]) if r["src"] else TAGS["tested" if r.get("tested") else "unconfirmed"])
         + "</td></tr>"
         for r in guide["stuck"]
     )
@@ -135,7 +139,7 @@ def guide_page(guide):
 <h1>Set up a {name} OAuth app</h1>
 <p class="lead">{fmt(guide["lead"])}</p>
 <p class="soft">{html.escape(origin(guide))}</p>
-<p>{TAGS["source"]} stated in the linked page &nbsp; {TAGS["estimate"]} our judgment &nbsp; {TAGS["unconfirmed"]} not proven</p>
+<p>{tested}{TAGS["source"]} stated in the linked page &nbsp; {TAGS["estimate"]} our judgment &nbsp; {TAGS["unconfirmed"]} not proven</p>
 <dl>
 {facts}
 </dl>
