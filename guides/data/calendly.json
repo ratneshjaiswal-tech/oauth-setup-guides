@@ -2,6 +2,7 @@
   "slug": "calendly",
   "name": "Calendly",
   "lead": "Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.",
+  "wait": {"weeks": null, "text": "No review time published", "short": "No time published"},
   "checked": "22 December 2026",
   "generated": {
     "pages_read": 10,

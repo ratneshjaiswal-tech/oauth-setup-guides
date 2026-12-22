@@ -2,6 +2,7 @@
   "slug": "zoom",
   "name": "Zoom",
   "lead": "Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.",
+  "wait": {"weeks": null, "text": "No approval time published", "short": "No time published"},
   "checked": "22 December 2026",
   "sample": {
     "pages_read": 9,

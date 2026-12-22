@@ -8,12 +8,17 @@
 </head>
 <body>
 <main>
-<nav><a href="index.html">All guides</a><button type="button" id="copy">Copy link</button></nav>
 <article data-slug="calendly">
+<div class="dark">
+<nav class="wrap"><a href="index.html">All guides</a><button type="button" class="quiet" id="copy">Copy link</button></nav>
+<div class="wrap top">
 <h1>Set up an OAuth app for Calendly</h1>
 <p class="lead">Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.</p>
 <p class="soft">An agent wrote this on 22 December 2026. Nobody has reviewed it, and no step has been tested. The agent opened 10 pages. 15 of 15 sourced statements were matched to text on the page they cite.</p>
-<p><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
+</div>
+</div>
+<div class="wrap light">
+<p class="key"><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
 <dl>
 <dt>Difficulty</dt><dd>Medium. Registering the app takes only a few screens, but you must implement PKCE with <code>S256</code> and single-use refresh token rotation. <span class="tag est">Estimate</span> </dd>
 <dt>Creating the app</dt><dd>About 10 minutes inside Calendly Developer tools to set up a Sandbox or Production app and save your three credentials. <span class="tag est">Estimate</span> </dd>
@@ -70,8 +75,10 @@
 <li><b>Unused refresh token lifetime and other limits:</b> Get Access Token states refresh tokens do not expire until used, and the pages do not give an inactivity timeout, authorization code lifetime, or general API rate limits beyond 8 OAuth token requests per user per minute.</li>
 <li><b>Admin approval controls and Sandbox differences:</b> The pages do not explain whether company admins can block or pre-approve OAuth apps for all members, or how a Sandbox app differs from Production in data, billing, or rate limits.</li>
 </ul>
+</div>
 </article>
 </main>
+<footer class="dark"><div class="wrap wide"><p class="soft">Made for a Composio take-home assignment. This is not an official Composio page.</p></div></footer>
 <script src="guide.js"></script>
 </body>
 </html>

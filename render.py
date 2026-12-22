@@ -16,8 +16,11 @@ def fmt(text):
     return re.sub(r"`(.+?)`", r"<code>\1</code>", text)
 
 
-def page(title, body, script=""):
-    tag = f'<script src="{script}"></script>' if script else ""
+FOOTER = """<footer class="dark"><div class="wrap wide"><p class="soft">Made for a Composio take-home assignment. This is not an official Composio page.</p></div></footer>"""
+
+
+def page(title, body, *scripts):
+    tags = "\n".join(f'<script src="{s}"></script>' for s in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +33,8 @@ def page(title, body, script=""):
 <main>
 {body}
 </main>
-{tag}
+{FOOTER}
+{tags}
 </body>
 </html>
 """
@@ -40,6 +44,16 @@ def difficulty(guide):
     return next((f["text"] for f in guide["facts"] if f["label"] == "Difficulty"), "")
 
 
+def wait(guide):
+    """The scene reads these values from the list, so both always agree."""
+    info = guide.get("wait")
+    if not info:
+        return "", ""
+    weeks = "" if info["weeks"] is None else info["weeks"]
+    attributes = f' data-weeks="{weeks}" data-short="{html.escape(info["short"])}"'
+    return attributes, f"<p class=\"soft\"><b>Provider review</b> {fmt(info['text'])}</p>"
+
+
 LIVE = "If we don't have it, an agent reads the provider's docs and writes one. This can take a few minutes."
 DEMO = "This copy only opens the guides below. To have the agent research another app, use the <a href='https://oauth-setup-guides-jt1l.onrender.com/'>live site</a>. The agent wrote the Calendly and Notion guides live."
 
@@ -47,8 +61,9 @@ DEMO = "This copy only opens the guides below. To have the agent research anothe
 def home_page(library, generated, demo=False):
     def rows(guides):
         return "\n".join(
-            f'<li><a href="/guide/{g["slug"]}">{html.escape(g["name"])}</a><p>{fmt(g["lead"])}</p>'
-            f'<p class="soft">Difficulty: {fmt(difficulty(g))}</p></li>'
+            f'<li{wait(g)[0]}><a href="/guide/{g["slug"]}">{html.escape(g["name"])}</a>'
+            f'<p>{fmt(g["lead"])}</p>'
+            f'<div>{wait(g)[1] or f"<p class=soft><b>Difficulty</b> {fmt(difficulty(g))}</p>"}</div></li>'
             for g in guides
         )
 
@@ -57,7 +72,11 @@ def home_page(library, generated, demo=False):
         recent = f"""<h2>Written by the agent</h2>
 <p class="soft">Nobody has reviewed these yet. Check the sources before you rely on them.</p>
 <ul class="guides">{rows(generated)}</ul>"""
-    body = f"""<h1>How hard is it to get your OAuth app approved?</h1>
+    body = f"""<div class="dark">
+<nav class="wrap wide"><a href="/">OAuth setup guides</a></nav>
+<div class="wrap wide split">
+<div class="intro">
+<h1>How hard is it to get your OAuth app <mark>approved?</mark></h1>
 <p class="lead">Before users can connect an app to your product, you may need to register with its provider and wait for a review. Look up the app to see the steps, the wait and what could block you.</p>
 <form id="search">
 <label for="app">App name or website</label>
@@ -66,12 +85,23 @@ def home_page(library, generated, demo=False):
 </form>
 <section id="progress" hidden aria-live="polite">
 <h2 id="status"></h2>
+<ol class="stages" id="stages" hidden><li>Choose</li><li>Read</li><li>Write</li><li>Check</li></ol>
 <ol id="log"></ol>
+<p class="soft" id="clock" aria-live="off" hidden></p>
 </section>
+</div>
+<figure>
+<canvas id="scene" role="img" aria-label="Towers showing each provider's longest published review time. The same times are in the list below."></canvas>
+<figcaption><span class="running">Each slab is a page the agent has opened. The page name comes from its live progress.</span><span class="idle">One slab is one work week of provider review, using the longest time each provider publishes. Dashed means no published time. Select a tower to open its guide.</span><button type="button" class="quiet" id="pause">Pause motion</button></figcaption>
+</figure>
+</div>
+</div>
+<div class="wrap wide light">
 <h2>Ready guides</h2>
 <ul class="guides">{rows(library)}</ul>
-{recent}"""
-    return page("OAuth app setup guides", body, "/static/home.js")
+{recent}
+</div>"""
+    return page("OAuth app setup guides", body, "/static/scene.js", "/static/home.js")
 
 
 def origin(guide):
@@ -134,12 +164,17 @@ def guide_page(guide):
     )
     roles = "\n".join(f"<tr><td>{fmt(a)}</td><td>{fmt(b)}</td></tr>" for a, b in guide["roles"])
     unknown = "\n".join(f"<li>{fmt(u)}</li>" for u in guide["unknown"])
-    body = f"""<nav><a href="/">All guides</a><button type="button" id="copy">Copy link</button></nav>
-<article data-slug="{guide["slug"]}">
+    body = f"""<article data-slug="{guide["slug"]}">
+<div class="dark">
+<nav class="wrap"><a href="/">All guides</a><button type="button" class="quiet" id="copy">Copy link</button></nav>
+<div class="wrap top">
 <h1>Set up an OAuth app for {name}</h1>
 <p class="lead">{fmt(guide["lead"])}</p>
 <p class="soft">{html.escape(origin(guide))}</p>
-<p>{tested}{TAGS["source"]} stated in the linked page &nbsp; {TAGS["estimate"]} our judgment &nbsp; {TAGS["unconfirmed"]} not proven</p>
+</div>
+</div>
+<div class="wrap light">
+<p class="key">{tested}{TAGS["source"]} stated in the linked page &nbsp; {TAGS["estimate"]} our judgment &nbsp; {TAGS["unconfirmed"]} not proven</p>
 <dl>
 {facts}
 </dl>
@@ -170,12 +205,13 @@ def guide_page(guide):
 <ul>
 {unknown}
 </ul>
+</div>
 </article>"""
     return page(f"{guide['name']} OAuth app setup guide", body, "/static/guide.js")
 
 
 def missing_page():
-    body = """<h1>We don't have that guide</h1>
+    body = """<div class="dark"><div class="wrap top"><h1>We don't have that guide</h1>
 <p class="lead">Generated guides can disappear when the server restarts.</p>
-<p><a href="/">Search for the app again</a></p>"""
+<p><a href="/">Search for the app again</a></p></div></div>"""
     return page("Guide not found", body)

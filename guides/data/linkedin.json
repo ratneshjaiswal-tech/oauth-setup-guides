@@ -2,6 +2,7 @@
   "slug": "linkedin",
   "name": "LinkedIn",
   "lead": "Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.",
+  "wait": {"weeks": null, "text": "No review time published for company page access", "short": "No time published"},
   "checked": "22 December 2026",
   "sources": {
     "access": ["LinkedIn: getting access", "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"],

@@ -8,7 +8,11 @@
 </head>
 <body>
 <main>
-<h1>How hard is it to get your OAuth app approved?</h1>
+<div class="dark">
+<nav class="wrap wide"><a href="index.html">OAuth setup guides</a></nav>
+<div class="wrap wide split">
+<div class="intro">
+<h1>How hard is it to get your OAuth app <mark>approved?</mark></h1>
 <p class="lead">Before users can connect an app to your product, you may need to register with its provider and wait for a review. Look up the app to see the steps, the wait and what could block you.</p>
 <form id="search">
 <label for="app">App name or website</label>
@@ -17,18 +21,31 @@
 </form>
 <section id="progress" hidden aria-live="polite">
 <h2 id="status"></h2>
+<ol class="stages" id="stages" hidden><li>Choose</li><li>Read</li><li>Write</li><li>Check</li></ol>
 <ol id="log"></ol>
+<p class="soft" id="clock" aria-live="off" hidden></p>
 </section>
+</div>
+<figure>
+<canvas id="scene" role="img" aria-label="Towers showing each provider's longest published review time. The same times are in the list below."></canvas>
+<figcaption><span class="running">Each slab is a page the agent has opened. The page name comes from its live progress.</span><span class="idle">One slab is one work week of provider review, using the longest time each provider publishes. Dashed means no published time. Select a tower to open its guide.</span><button type="button" class="quiet" id="pause">Pause motion</button></figcaption>
+</figure>
+</div>
+</div>
+<div class="wrap wide light">
 <h2>Ready guides</h2>
-<ul class="guides"><li><a href="calendly.html">Calendly</a><p>Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.</p><p class="soft">Difficulty: Medium. Registering the app takes only a few screens, but you must implement PKCE with <code>S256</code> and single-use refresh token rotation.</p></li>
-<li><a href="github.html">GitHub</a><p>Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.</p><p class="soft">Difficulty: Easy</p></li>
-<li><a href="gmail.html">Gmail</a><p>The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.</p><p class="soft">Difficulty: Medium for sending only. Hard for reading email.</p></li>
-<li><a href="linkedin.html">LinkedIn</a><p>Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.</p><p class="soft">Difficulty: Easy for sign-in and personal posts. Hard for company pages, ads, sales or hiring data.</p></li>
-<li><a href="notion.html">Notion</a><p>Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.</p><p class="soft">Difficulty: Easy to Medium. Creating the OAuth integration in the Developer portal takes minutes, and you implement a standard OAuth 2.0 authorization code flow.</p></li>
-<li><a href="slack.html">Slack</a><p>Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.</p><p class="soft">Difficulty: Easy for your own workspace. Hard for a commercial product.</p></li>
-<li><a href="zoom.html">Zoom</a><p>Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.</p><p class="soft">Difficulty: Easy inside your own Zoom account. Hard for outside customers.</p></li></ul>
+<ul class="guides"><li data-weeks="" data-short="No time published"><a href="calendly.html">Calendly</a><p>Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.</p><div><p class="soft"><b>Provider review</b> No review time published</p></div></li>
+<li data-weeks="0" data-short="None in our test"><a href="github.html">GitHub</a><p>Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.</p><div><p class="soft"><b>Provider review</b> None in our test. The app was created immediately.</p></div></li>
+<li data-weeks="6" data-short="Up to 6 weeks"><a href="gmail.html">Gmail</a><p>The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.</p><div><p class="soft"><b>Provider review</b> Up to 6 weeks to read email, 10 business days to only send it</p></div></li>
+<li data-weeks="" data-short="No time published"><a href="linkedin.html">LinkedIn</a><p>Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.</p><div><p class="soft"><b>Provider review</b> No review time published for company page access</p></div></li>
+<li data-weeks="2" data-short="Up to 2 weeks"><a href="notion.html">Notion</a><p>Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.</p><div><p class="soft"><b>Provider review</b> None to use OAuth, 5 to 10 business days for the Marketplace</p></div></li>
+<li data-weeks="12" data-short="Up to 12 weeks"><a href="slack.html">Slack</a><p>Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.</p><div><p class="soft"><b>Provider review</b> None for your own workspace, up to about 12 weeks for the Marketplace</p></div></li>
+<li data-weeks="" data-short="No time published"><a href="zoom.html">Zoom</a><p>Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.</p><div><p class="soft"><b>Provider review</b> No approval time published</p></div></li></ul>
 
+</div>
 </main>
+<footer class="dark"><div class="wrap wide"><p class="soft">Made for a Composio take-home assignment. This is not an official Composio page.</p></div></footer>
+<script src="scene.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ import render
 ROOT = Path(__file__).parent
 LIBRARY = ROOT / "guides" / "data"
 GENERATED = ROOT / "guides" / "generated"
-STATIC = {"style.css": "text/css", "home.js": "text/javascript", "guide.js": "text/javascript"}
+STATIC = {"style.css": "text/css", "home.js": "text/javascript", "scene.js": "text/javascript", "guide.js": "text/javascript"}
 # Each new guide uses up to five AI requests, so a public site needs a ceiling.
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT", "20"))
 MAX_RUNNING = 2

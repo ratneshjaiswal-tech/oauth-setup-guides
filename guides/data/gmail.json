@@ -2,6 +2,7 @@
   "slug": "gmail",
   "name": "Gmail",
   "lead": "The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.",
+  "wait": {"weeks": 6, "text": "Up to 6 weeks to read email, 10 business days to only send it", "short": "Up to 6 weeks"},
   "checked": "22 December 2026",
   "sources": {
     "scopes": ["Google: Gmail scopes", "https://developers.google.com/workspace/gmail/api/auth/scopes"],

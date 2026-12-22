@@ -38,6 +38,7 @@ To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret se
 | `agent.py` | Research, writing and quote checks |
 | `web.py` | Opens public web pages safely |
 | `render.py` | Page layout |
+| `static/scene.js` | The 3D picture on the home page, with no 3D library |
 | `guides/data/` | Ready guides |
 | `docs/` | The GitHub Pages copy |
 | `CHECKS.md` | What was checked, corrected and not verified |
@@ -46,6 +47,7 @@ To host it, set `HOST=0.0.0.0` and keep `GEMINI_API_KEY` in the host's secret se
 
 - **Every statement shows how sure we are.** Tested, Source, Estimate or Unconfirmed. Tested appears only in the GitHub guide, on the parts we did ourselves.
 - **The first four guides show different kinds of wait.** GitHub depends on customer approval, Slack on a marketplace, Gmail on the permission you choose, and LinkedIn on the product you request.
+- **The 3D picture carries information.** One slab is one work week of provider review, using the longest time each provider publishes. A dashed block means no time is published. While the agent works, each page it opens becomes a slab. The same times are in the list below the picture, and visitors can pause the motion.
 - **Code checks the agent, not another AI.** A quote is either on the page or it isn't.
 - **Existing guides are reused.** The agent runs only for apps we don't have, which saves time and the free AI limit.
 - **Free to run.** The agent uses Gemini's free plan, which doesn't include web search on these models. So the agent follows links from the provider's own docs instead. This also keeps it close to official sources.

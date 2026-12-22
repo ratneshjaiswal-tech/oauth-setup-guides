@@ -2,6 +2,7 @@
   "slug": "github",
   "name": "GitHub",
   "lead": "Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.",
+  "wait": {"weeks": 0, "text": "None in our test. The app was created immediately.", "short": "None in our test"},
   "checked": "22 December 2026",
   "tested": "On the same day we registered a real test app from a personal account and opened its permission screen. We did not create a secret, authorize the app or exchange a code.",
   "sources": {

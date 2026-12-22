@@ -2,6 +2,7 @@
   "slug": "slack",
   "name": "Slack",
   "lead": "Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.",
+  "wait": {"weeks": 12, "text": "None for your own workspace, up to about 12 weeks for the Marketplace", "short": "Up to 12 weeks"},
   "checked": "22 December 2026",
   "sources": {
     "dist": ["Slack: distribution", "https://docs.slack.dev/app-management/distribution"],

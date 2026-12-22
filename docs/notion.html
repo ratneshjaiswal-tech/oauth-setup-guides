@@ -8,12 +8,17 @@
 </head>
 <body>
 <main>
-<nav><a href="index.html">All guides</a><button type="button" id="copy">Copy link</button></nav>
 <article data-slug="notion">
+<div class="dark">
+<nav class="wrap"><a href="index.html">All guides</a><button type="button" class="quiet" id="copy">Copy link</button></nav>
+<div class="wrap top">
 <h1>Set up an OAuth app for Notion</h1>
 <p class="lead">Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.</p>
 <p class="soft">An agent wrote this on 22 December 2026. Nobody has reviewed it, and no step has been tested. The agent opened 11 pages. 16 of 16 sourced statements were matched to text on the page they cite.</p>
-<p><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
+</div>
+</div>
+<div class="wrap light">
+<p class="key"><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
 <dl>
 <dt>Difficulty</dt><dd>Easy to Medium. Creating the OAuth integration in the Developer portal takes minutes, and you implement a standard OAuth 2.0 authorization code flow. <span class="tag est">Estimate</span> </dd>
 <dt>Creating the app</dt><dd>Create an OAuth integration in the Developer portal and pick either Any workspace or specific workspaces. <span class="tag src">Source</span> <a href="https://developers.notion.com/guides/authorization/overview">Notion API authorization</a></dd>
@@ -68,8 +73,10 @@
 <li>The <code>Public integrations</code> page states that public connections require a Notion security review before Marketplace listing, but the pages do not list the security review criteria.</li>
 <li>The navigation mentions <code>Introspect a token</code> and <code>Revoke a token</code> endpoints, but their parameters and behavior are not included in these pages.</li>
 </ul>
+</div>
 </article>
 </main>
+<footer class="dark"><div class="wrap wide"><p class="soft">Made for a Composio take-home assignment. This is not an official Composio page.</p></div></footer>
 <script src="guide.js"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ def main():
     (OUT / "index.html").write_text(relative(render.home_page(library.values(), [], demo=True)), encoding="utf-8")
     for slug, guide in library.items():
         (OUT / f"{slug}.html").write_text(relative(render.guide_page(guide)), encoding="utf-8")
-    for name in ("style.css", "guide.js", "demo.js"):
+    for name in ("style.css", "guide.js", "demo.js", "scene.js"):
         shutil.copyfile(server.ROOT / "static" / name, OUT / name)
     print(f"Wrote {len(library) + 1} pages to {OUT}")
 
