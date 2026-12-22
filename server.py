@@ -10,8 +10,6 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import anthropic
-
 import agent
 import render
 
@@ -19,10 +17,10 @@ ROOT = Path(__file__).parent
 LIBRARY = ROOT / "guides" / "data"
 GENERATED = ROOT / "guides" / "generated"
 STATIC = {"style.css": "text/css", "home.js": "text/javascript", "guide.js": "text/javascript"}
-# Each new guide costs money, so a public site needs a ceiling.
+# Each new guide uses up to five AI requests, so a public site needs a ceiling.
 DAILY_LIMIT = int(os.environ.get("DAILY_LIMIT", "20"))
 MAX_RUNNING = 2
-# "python server.py --demo" shows the ready guides without the paid live research.
+# "python server.py --demo" shows the ready guides without live research.
 DEMO = "--demo" in sys.argv
 
 lock = threading.Lock()
@@ -49,14 +47,6 @@ def explain(error):
     """Turn an error into something a visitor can act on."""
     if isinstance(error, agent.GuideError):
         return str(error)
-    if isinstance(error, (anthropic.AuthenticationError, anthropic.PermissionDeniedError)):
-        return "Live research is not set up on this server. The site owner needs to add a working API key."
-    if isinstance(error, anthropic.RateLimitError):
-        return "The agent is busy. Please try again in a few minutes."
-    if isinstance(error, anthropic.APIConnectionError):
-        return "The agent could not reach its AI service. Please try again."
-    if isinstance(error, TypeError) and "authentication" in str(error).lower():
-        return "Live research is not set up on this server. The site owner needs to add an API key."
     return "Something went wrong while writing this guide. Please try again."
 
 
@@ -96,6 +86,10 @@ def start(app):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def log_request(self, code="-", size="-"):
+        if not self.path.startswith("/api/jobs/"):  # The page asks for progress every second or two.
+            super().log_request(code, size)
+
     def reply(self, status, body, kind="text/html"):
         data = (json.dumps(body, ensure_ascii=False) if kind == "application/json" else body).encode("utf-8")
         self.send_response(status)

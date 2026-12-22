@@ -1,0 +1,279 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "lead": "Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.",
+  "checked": "22 December 2026",
+  "generated": {
+    "pages_read": 11,
+    "claimed": 16,
+    "matched": 16
+  },
+  "sources": {
+    "p1": [
+      "Notion API authorization",
+      "https://developers.notion.com/guides/authorization/overview"
+    ],
+    "p3": [
+      "Connection capabilities - Notion Docs",
+      "https://developers.notion.com/reference/capabilities"
+    ],
+    "p4": [
+      "Create a Notion OAuth integration for selected workspaces",
+      "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview"
+    ],
+    "p5": [
+      "Create a public Notion integration",
+      "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview"
+    ],
+    "p6": [
+      "List your connection on the Notion Marketplace",
+      "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+    ],
+    "p7": [
+      "Create a token - Notion Docs",
+      "https://developers.notion.com/reference/create-a-token"
+    ],
+    "p9": [
+      "Status codes - Notion Docs",
+      "https://developers.notion.com/reference/status-codes"
+    ],
+    "composio": [
+      "Managed OAuth apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Easy to Medium. Creating the OAuth integration in the Developer portal takes minutes, and you implement a standard OAuth 2.0 authorization code flow.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "Create an OAuth integration in the Developer portal and pick either Any workspace or specific workspaces.",
+      "status": "source",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "Send users to `https://api.notion.com/v1/oauth/authorize`, then exchange the returned `code` at `https://api.notion.com/v1/oauth/token` using HTTP Basic Auth.",
+      "status": "source",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "label": "Provider review",
+      "text": "No review is needed to use OAuth. Submitting a public connection to the Notion Marketplace takes 5 to 10 business days for review.",
+      "status": "source",
+      "src": [
+        "p1",
+        "p6"
+      ]
+    },
+    {
+      "label": "Customer approval",
+      "text": "Each Notion user must complete the OAuth flow individually and choose which pages to grant access to in the page picker.",
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    }
+  ],
+  "alert": {
+    "title": "Things that can surprise or block you",
+    "items": [
+      {
+        "text": "**Installation scope is permanent**: Choosing Any workspace or specific workspaces at creation cannot be changed later. You must create a new integration to switch.",
+        "status": "source",
+        "src": [
+          "p5"
+        ]
+      },
+      {
+        "text": "**Every user authorizes separately**: Only the user who signed in can interact with or share pages with the connection, and they can share only pages where they have full access.",
+        "status": "source",
+        "src": [
+          "p1"
+        ]
+      },
+      {
+        "text": "**Capability edits force re-login**: For public connections, changing capabilities after users have connected forces those users to sign in again.",
+        "status": "source",
+        "src": [
+          "p3"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "**Use Composio's managed app** for `NOTION` when you want users to connect Notion without registering your own OAuth app or managing a client ID and client secret.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    },
+    {
+      "text": "**Register your own Notion OAuth app** if you are connecting `NOTION_MCP`, which requires bringing your own OAuth app, or if you want a custom Notion Marketplace listing and direct control of tokens.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Pick your development workspace and start a connection",
+      "body": [
+        "Switch to the Notion workspace you want as your development workspace in the sidebar before creating the app. That choice cannot be changed later, and your integration only shows up when you are in that workspace.",
+        "Open the Developer portal, go to the `Developer connections` tab, and click `New connection`."
+      ],
+      "status": "source",
+      "src": [
+        "p4"
+      ]
+    },
+    {
+      "title": "Configure OAuth settings and installation scope",
+      "body": [
+        "Enter a connection name, choose `OAuth` under `Authentication method`, and add your redirect URI(s) under `OAuth configuration`.",
+        "Under `Installable in`, choose `Any workspace` for a public integration or `Or select 1 or more workspaces` for specific workspaces, then click `Create connection`."
+      ],
+      "status": "source",
+      "src": [
+        "p5"
+      ]
+    },
+    {
+      "title": "Choose capabilities and copy your credentials",
+      "body": [
+        "Open your integration's `Configuration` tab and pick the minimum content, comment, agent, and user capabilities your app needs. Fewer capabilities make it easier for workspace admins to approve.",
+        "Copy your `OAuth client ID`, `OAuth client secret`, and authorization URL from the `Configuration` tab. Store the secret in environment variables, never in source code. You can also add a public page in `Notion URL for optional template` under `Basic information`."
+      ],
+      "status": "source",
+      "src": [
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "title": "Send users to Notion's authorization URL",
+      "body": [
+        "Send users to `https://api.notion.com/v1/oauth/authorize` with required query parameters `client_id`, `redirect_uri`, `response_type=code`, and `owner=user`, plus an optional `state` parameter to prevent CSRF attacks.",
+        "Notion shows your requested capabilities and lets the user choose pages to share in the page picker, or duplicate your template if you set one. Notion then redirects to your `redirect_uri` with a temporary `code` query parameter."
+      ],
+      "status": "source",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "title": "Exchange the code for an access token",
+      "body": [
+        "Read the `code` query parameter on your redirect page and send a `POST` request to `https://api.notion.com/v1/oauth/token` with an `Authorization` header of `Basic` plus your base64-encoded `CLIENT_ID:CLIENT_SECRET`.",
+        "Send JSON with `grant_type` set to `authorization_code` and your `code`. Include `redirect_uri` if you passed it in the authorization URL or configured multiple redirect URIs."
+      ],
+      "status": "source",
+      "src": [
+        "p1",
+        "p7"
+      ]
+    },
+    {
+      "title": "Store tokens and handle token refreshes",
+      "body": [
+        "Save the returned `access_token`, `refresh_token`, `bot_id`, `workspace_id`, and `owner` details in your database. Use `access_token` as a `Bearer` token on Notion API calls along with the `Notion-Version` header such as `2026-12-01`.",
+        "When you need a new access token, send a `POST` request to `https://api.notion.com/v1/oauth/token` with the same `Basic` header and JSON containing `grant_type: \"refresh_token\"` and `refresh_token`, then save the new token pair."
+      ],
+      "status": "source",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "title": "Submit to the Marketplace if you want public listing",
+      "body": [
+        "Listing is optional, and your OAuth flow works without it. If your integration uses `Any workspace` and you want it listed, go to `Listings > Connections` in the Marketplace listing dashboard or click `Publish to Marketplace` on the `Configuration` tab.",
+        "Fill in the listing name, description, category, tags, images, and logo, then submit for Notion review. Expect a response by email within 5 to 10 business days."
+      ],
+      "status": "source",
+      "src": [
+        "p6"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "Redirect URL has `?error=access_denied` instead of `code`",
+      "why": "The user clicked Cancel or denied access on Notion's permission screen.",
+      "do": "Check for the `error` query parameter in your callback handler and show a clear message letting the user try connecting again.",
+      "src": [
+        "p1"
+      ]
+    },
+    {
+      "see": "HTTP `400` with code `invalid_grant` on token exchange",
+      "why": "The authorization `code` or `refresh_token` is expired, revoked, invalid, issued to another client, or does not match the `redirect_uri`.",
+      "do": "Verify that `redirect_uri` matches what you sent in the authorize URL and restart the sign-in flow to get a fresh `code`.",
+      "src": [
+        "p9"
+      ]
+    },
+    {
+      "see": "HTTP `401` with `invalid_client` or `unauthorized`",
+      "why": "Your `Basic` header credentials are wrong during token exchange, or your `Bearer` access token is invalid or expired on an API request.",
+      "do": "Check that `CLIENT_ID:CLIENT_SECRET` is base64-encoded in the `Basic` header, or refresh the user's `access_token`.",
+      "src": [
+        "p7"
+      ]
+    },
+    {
+      "see": "HTTP `404` with code `object_not_found`",
+      "why": "The page or database does not exist, or the user did not share it with your connection in the page picker.",
+      "do": "Ask the user to re-run authorization or update page access so the needed parent page or database is shared with your integration.",
+      "src": [
+        "p9"
+      ]
+    },
+    {
+      "see": "HTTP `400` with `missing_version` or `403` with `restricted_resource`",
+      "why": "Your request is missing the `Notion-Version` header, or your integration lacks the capability required for that endpoint.",
+      "do": "Send `Notion-Version: 2026-12-01` on every request and verify your connection's capabilities on the `Configuration` tab.",
+      "src": [
+        "p9"
+      ]
+    }
+  ],
+  "message": {
+    "title": "Message to send to your Notion admin or Marketplace owner",
+    "text": "Hi [Name], I am setting up our Notion OAuth integration so users can connect their pages to [App Name]. Could you please approve and authorize the connection in our Notion workspace (or submit our Marketplace listing from your admin profile)? We only request the minimum capabilities needed: [list capabilities, e.g., Read content and Insert content]. Thanks!"
+  },
+  "roles": [
+    [
+      "Build the authorization link, callback handler, token exchange, token refresh, and Notion API requests.",
+      "Sign in to Notion, switch to the right development workspace, and create the OAuth connection in the Developer portal."
+    ],
+    [
+      "Recommend the minimum capabilities and redirect URI configuration needed for the app.",
+      "Select the permanent installation scope, enable the chosen capabilities, and store the `OAuth client ID` and `OAuth client secret` safely."
+    ],
+    [
+      "Write error handling for `access_denied`, `invalid_grant`, `object_not_found`, and missing headers, plus draft Marketplace copy.",
+      "Click through the browser OAuth consent and page picker to test, submit any Marketplace listing, and keep tokens and secrets private."
+    ]
+  ],
+  "unknown": [
+    "The pages do not state how long an OAuth `access_token` or `refresh_token` lasts before expiring (token lifetime details in How token rotation works for internal connections apply only to internal connections).",
+    "The `Refresh a token` reference page disagrees with the `Authorization` guide: its body schema and code examples show `grant_type: \"authorization_code\"` and `code`, whereas the `Authorization` guide documents `grant_type: \"refresh_token\"` and `refresh_token`.",
+    "In `Authorization`, the raw HTTP request example shows `Authorization: Basic \"$CLIENT_ID:$CLIENT_SECRET\"` unencoded, while the surrounding text, Node.js example, and `Create a token` require base64-encoding.",
+    "The pages do not specify redirect URI restrictions, such as whether `http://localhost` is allowed for local testing or how many redirect URIs a connection can have.",
+    "The `Public integrations` page states that public connections require a Notion security review before Marketplace listing, but the pages do not list the security review criteria.",
+    "The navigation mentions `Introspect a token` and `Revoke a token` endpoints, but their parameters and behavior are not included in these pages."
+  ],
+  "asked_as": [
+    "notion"
+  ]
+}

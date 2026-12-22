@@ -13,16 +13,18 @@
 <form id="search">
 <label for="app">App name or website</label>
 <div class="row"><input id="app" name="app" maxlength="80" autocomplete="off" required placeholder="Slack, or slack.com"><button>Get the guide</button></div>
-<p class="soft">Live research is turned off in this demo, so only the guides below will open. The Zoom guide shows what a new one looks like.</p>
+<p class="soft">Live research is turned off in this demo, so only the guides below will open. The agent wrote the Calendly and Notion guides live.</p>
 </form>
 <section id="progress" hidden aria-live="polite">
 <h2 id="status"></h2>
 <ol id="log"></ol>
 </section>
 <h2>Ready guides</h2>
-<ul class="guides"><li><a href="github.html">GitHub</a><p>Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.</p><p class="soft">Difficulty: Easy</p></li>
+<ul class="guides"><li><a href="calendly.html">Calendly</a><p>Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.</p><p class="soft">Difficulty: Medium. Registering the app takes only a few screens, but you must implement PKCE with <code>S256</code> and single-use refresh token rotation.</p></li>
+<li><a href="github.html">GitHub</a><p>Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.</p><p class="soft">Difficulty: Easy</p></li>
 <li><a href="gmail.html">Gmail</a><p>The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.</p><p class="soft">Difficulty: Medium for sending only. Hard for reading email.</p></li>
 <li><a href="linkedin.html">LinkedIn</a><p>Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.</p><p class="soft">Difficulty: Easy for sign-in and personal posts. Hard for company pages, ads, sales or hiring data.</p></li>
+<li><a href="notion.html">Notion</a><p>Setting up Notion OAuth is straightforward and works right away with no review wait if you skip the Marketplace. Listing your app on the public Notion Marketplace adds a 5 to 10 business day review.</p><p class="soft">Difficulty: Easy to Medium. Creating the OAuth integration in the Developer portal takes minutes, and you implement a standard OAuth 2.0 authorization code flow.</p></li>
 <li><a href="slack.html">Slack</a><p>Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.</p><p class="soft">Difficulty: Easy for your own workspace. Hard for a commercial product.</p></li>
 <li><a href="zoom.html">Zoom</a><p>Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.</p><p class="soft">Difficulty: Easy inside your own Zoom account. Hard for outside customers.</p></li></ul>
 

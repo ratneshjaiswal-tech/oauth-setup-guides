@@ -1,0 +1,291 @@
+{
+  "slug": "calendly",
+  "name": "Calendly",
+  "lead": "Creating a Calendly OAuth app is quick and self-serve, with no published review wait in the provided pages. What takes more care is implementing PKCE, single-use refresh token rotation, and meeting Developer Policy rules like a privacy policy and support instructions.",
+  "checked": "22 December 2026",
+  "generated": {
+    "pages_read": 10,
+    "claimed": 15,
+    "matched": 15
+  },
+  "sources": {
+    "p2": [
+      "Creating an OAuth app | Calendly | Developer Documentation",
+      "https://developer.calendly.com/docs/authentication/creating-an-oauth-app"
+    ],
+    "p3": [
+      "Authorization Scopes | Calendly | Developer Documentation",
+      "https://developer.calendly.com/docs/authentication/scopes"
+    ],
+    "p4": [
+      "Authentication | Calendly | Developer Documentation",
+      "https://developer.calendly.com/docs/authentication/overview"
+    ],
+    "p5": [
+      "How to handle single-use refresh tokens | Calendly | Developer Documen",
+      "https://developer.calendly.com/docs/authentication/refresh-token-rotation-guide"
+    ],
+    "p6": [
+      "Frequently Asked Questions | Calendly | Developer Documentation",
+      "https://developer.calendly.com/docs/getting-started/frequently-asked-questions"
+    ],
+    "p7": [
+      "Get Access Token | Calendly | Developer Documentation",
+      "https://developer.calendly.com/api-docs/calendly-o-auth/o-auth/post-oauth-refresh-token"
+    ],
+    "p8": [
+      "Developer Policy — Security, Data Use & Integration Guidelines | Calen",
+      "https://calendly.com/legal/developer-policy"
+    ],
+    "composio": [
+      "Managed OAuth apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Medium. Registering the app takes only a few screens, but you must implement PKCE with `S256` and single-use refresh token rotation.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "About 10 minutes inside Calendly Developer tools to set up a Sandbox or Production app and save your three credentials.",
+      "status": "estimate"
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "You must use OAuth authorization code flow with PKCE (`S256`), explicitly request scopes, and rotate single-use refresh tokens on every refresh.",
+      "status": "source",
+      "src": [
+        "p2",
+        "p3",
+        "p5"
+      ]
+    },
+    {
+      "label": "Provider review",
+      "text": "No published review process or review time was found in the provided pages.",
+      "status": "unconfirmed"
+    },
+    {
+      "label": "Customer approval",
+      "text": "Users approve scopes when connecting and can be on any plan including Free, except a few Enterprise-specific endpoints. Organization-scope webhooks require an admin or owner.",
+      "status": "source",
+      "src": [
+        "p3",
+        "p6"
+      ]
+    }
+  ],
+  "alert": {
+    "title": "Watch out for these before you start",
+    "items": [
+      {
+        "text": "**Credentials are shown only once.** Copy your Client ID, Client secret, and Webhook signing key before leaving the creation screen. You cannot view the secret or signing key again, and right now you cannot view the Client ID again in Developer tools either.",
+        "status": "source",
+        "src": [
+          "p2"
+        ]
+      },
+      {
+        "text": "**Single-use refresh tokens are in force now.** The August 31, 2026 deadline has passed. Every successful refresh revokes the old refresh token immediately, so always save the new one or users get logged out.",
+        "status": "source",
+        "src": [
+          "p5"
+        ]
+      },
+      {
+        "text": "**PKCE and scopes are both required.** Authorization fails without a code challenge, and new apps get zero API access until scopes are explicitly requested and approved.",
+        "status": "source",
+        "src": [
+          "p2",
+          "p3"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "**Use Composio's managed app** when connecting Calendly (`CALENDLY`). Managed OAuth apps lists it under Composio-managed OAuth available, so you do not need to register an app or supply a client ID and client secret.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    },
+    {
+      "text": "**Register your own OAuth app** if you are connecting `Calendly MCP` (`CALENDLY_MCP`), which Managed OAuth apps lists under Bring your own OAuth app, or if you want outside Calendly users to authorize your own app directly.",
+      "status": "source",
+      "src": [
+        "composio",
+        "p2"
+      ]
+    },
+    {
+      "text": "**Skip OAuth for a single account.** Authentication says to use a personal access token for an internal or private app that connects to one Calendly account at a time.",
+      "status": "source",
+      "src": [
+        "p4"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check whether you need OAuth",
+      "body": [
+        "Use OAuth if your app will connect to multiple Calendly accounts or serve outside users. If you are building an internal app for a single account, use a personal access token instead.",
+        "Sign in to Calendly or create an account before starting. API `GET` and `POST` requests work for users on any plan, including the Free plan, except for a few Enterprise-specific endpoints."
+      ],
+      "status": "source",
+      "src": [
+        "p4",
+        "p6"
+      ]
+    },
+    {
+      "title": "Open Developer tools",
+      "body": [
+        "In Calendly, open the **Profile** menu and select **Developer**. Go to the **OAuth apps** tab and select **Create OAuth app**.",
+        "If you do not see **Developer** in your Profile menu, your account is still being moved. Manage your OAuth apps at `developer.calendly.com` until then."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Enter app details and select scopes",
+      "body": [
+        "Fill in **App name** using letters, numbers, hyphens, and spaces only. Enter **Redirect URI** with exactly one URL where Calendly returns users after sign-in.",
+        "Pick **Environment type**: **Sandbox** allows `https` URIs and `http` URIs on `localhost` (like `http://localhost:1234/callback`), while **Production** allows `https` only. Select **Next**, pick at least one scope, and select **Create**. Start with a Sandbox app first."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Save all three credentials right away",
+      "body": [
+        "After creating the app, Calendly displays your **Client ID**, **Client secret**, and **Webhook signing key**. Copy all three and store them securely before leaving this screen.",
+        "You cannot view the client secret or webhook signing key again. At this time, you also cannot view the client ID again in Developer tools."
+      ],
+      "status": "source",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "title": "Send users to authorize with PKCE and scopes",
+      "body": [
+        "Generate a `CODE_VERIFIER` and build a `CODE_CHALLENGE` using SHA-256. Redirect the user to `https://auth.calendly.com/oauth/authorize` with `client_id`, `response_type=code`, `redirect_uri`, `code_challenge_method=S256`, `code_challenge`, and space-separated `scope` values.",
+        "Request only the scopes you need. A `:write` scope includes its matching `:read` scope. If you use webhooks, also request the related domain read scopes so event payloads are delivered. Calendly redirects back with `?code=...` after approval."
+      ],
+      "status": "source",
+      "src": [
+        "p2",
+        "p3"
+      ]
+    },
+    {
+      "title": "Exchange the authorization code for tokens",
+      "body": [
+        "Send a `POST` request to `https://auth.calendly.com/oauth/token` with `grant_type=authorization_code`, `code`, the same `redirect_uri`, `client_id`, and `code_verifier`. If your app runs on a server, also use HTTP Basic authentication with your client ID as username and client secret as password.",
+        "Store the returned `access_token` and `refresh_token` safely on your server. Access tokens expire after 2 hours, and you can only request 8 OAuth tokens per user within 1 minute."
+      ],
+      "status": "source",
+      "src": [
+        "p2",
+        "p7"
+      ]
+    },
+    {
+      "title": "Rotate refresh tokens and meet Developer Policy",
+      "body": [
+        "Refresh tokens are single-use and rotate on every refresh. Call `POST /oauth/token` with `grant_type=refresh_token` and immediately overwrite your stored `refresh_token` with the new one. On HTTP `400` or `401`, clear the stored tokens and ask the user to reconnect.",
+        "Before launching to real users, create a second **Production** app. Make sure you have an industry-standard privacy policy, connection instructions and customer support info, and a process to report breaches immediately to `support+developer@calendly.com`."
+      ],
+      "status": "source",
+      "src": [
+        "p5",
+        "p2",
+        "p8"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "Authorization request fails immediately",
+      "why": "The request is missing the PKCE `code_challenge` with `S256`. Every Calendly OAuth app requires PKCE.",
+      "do": "Generate a `CODE_VERIFIER`, hash it with SHA-256 to create `CODE_CHALLENGE`, and include `code_challenge_method=S256` and `code_challenge` in your authorize URL.",
+      "src": [
+        "p2"
+      ]
+    },
+    {
+      "see": "HTTP `403` missing scope error",
+      "why": "New OAuth apps get no API access until scopes are explicitly requested and approved, and users can decline scopes during install.",
+      "do": "Include every required scope in the authorize URL `scope` parameter, confirm the user approved them, and ask existing users to reauthorize when adding scopes.",
+      "src": [
+        "p3"
+      ]
+    },
+    {
+      "see": "HTTP `400` or `401` with `invalid_grant` on token refresh",
+      "why": "Your app reused an old refresh token after a prior refresh revoked it. Single-use refresh tokens are in force now.",
+      "do": "Overwrite the stored `refresh_token` immediately after every successful `POST /oauth/token` call. On `400`/`401`, clear tokens and prompt the user to reconnect.",
+      "src": [
+        "p5"
+      ]
+    },
+    {
+      "see": "Webhooks are not delivering events",
+      "why": "The app does not have the related domain `:read` scopes for the event family, even if `webhooks:write` is granted.",
+      "do": "Request `webhooks:write` plus the matching domain `:read` scopes and verify the subscription covers the event family you expect.",
+      "src": [
+        "p3"
+      ]
+    },
+    {
+      "see": "Working tokens suddenly stop working",
+      "why": "Calendly revokes both OAuth and personal access tokens when the account login email, password, or login method changes.",
+      "do": "Treat the failed request as a disconnected account and guide the user through the OAuth flow again.",
+      "src": [
+        "p6"
+      ]
+    }
+  ],
+  "message": {
+    "title": "Message to send a customer admin",
+    "text": "Hi [Name], we are ready to connect [Your App] to your Calendly account using OAuth. You will sign in on Calendly and approve these permissions: [list scopes, e.g., scheduled_events:read]. Any Calendly plan works, including Free. If you want organization-level webhooks enabled, please connect with an organization Admin or Owner account. You can read our privacy policy at [URL] and reach support at [email/URL]."
+  },
+  "roles": [
+    [
+      "Map your app's features to the smallest set of scopes from the Scope Catalog.",
+      "Sign in to Calendly, open Developer tools, and create the Sandbox and Production OAuth apps."
+    ],
+    [
+      "Write the PKCE (`S256`) authorize URL, token exchange, and single-use refresh token rotation logic.",
+      "Copy the Client ID, Client secret, and Webhook signing key right after creation and store them securely."
+    ],
+    [
+      "Add error handling for `403`, `400`/`401` `invalid_grant`, `429` limits, and revoked tokens.",
+      "Run through the browser sign-in flow and approve scopes on a real Calendly account."
+    ],
+    [
+      "Draft user connection instructions and check your integration against the Developer Policy checklist.",
+      "Publish an accurate privacy policy, provide customer support info, and accept Calendly's Developer Policy."
+    ]
+  ],
+  "unknown": [
+    "**Production review and approval:** None of the pages say whether Calendly reviews Production OAuth apps, what reviewers check, or how long approval takes.",
+    "**Client secret on token refresh:** How to handle single-use refresh tokens shows a refresh `fetch` example with only `grant_type`, `refresh_token`, and `client_id`, while Get Access Token says server apps should also send `client_id` and `client_secret` via HTTP Basic auth.",
+    "**Sample authorize URLs disagree on required parameters:** Creating an OAuth app shows an authorize URL without `scope`, even though Authorization Scopes says new apps get no API access without requesting scopes. Conversely, Authorization Scopes shows a sample URL without `code_challenge` or `code_challenge_method`, even though Creating an OAuth app says requests fail without PKCE.",
+    "**Recovering lost credentials:** You cannot view the client secret, webhook signing key, or currently the client ID again after leaving creation. The pages do not explain how to rotate or recover them without deleting and recreating the app.",
+    "**Unused refresh token lifetime and other limits:** Get Access Token states refresh tokens do not expire until used, and the pages do not give an inactivity timeout, authorization code lifetime, or general API rate limits beyond 8 OAuth token requests per user per minute.",
+    "**Admin approval controls and Sandbox differences:** The pages do not explain whether company admins can block or pre-approve OAuth apps for all members, or how a Sandbox app differs from Production in data, billing, or rate limits."
+  ],
+  "asked_as": [
+    "calendly"
+  ]
+}

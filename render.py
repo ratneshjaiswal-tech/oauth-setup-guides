@@ -41,7 +41,7 @@ def difficulty(guide):
 
 
 LIVE = "If we don't have it, an agent reads the provider's docs and writes one. This can take a few minutes."
-DEMO = "Live research is turned off in this demo, so only the guides below will open. The Zoom guide shows what a new one looks like."
+DEMO = "Live research is turned off in this demo, so only the guides below will open. The agent wrote the Calendly and Notion guides live."
 
 
 def home_page(library, generated, demo=False):
@@ -136,7 +136,7 @@ def guide_page(guide):
     unknown = "\n".join(f"<li>{fmt(u)}</li>" for u in guide["unknown"])
     body = f"""<nav><a href="/">All guides</a><button type="button" id="copy">Copy link</button></nav>
 <article data-slug="{guide["slug"]}">
-<h1>Set up a {name} OAuth app</h1>
+<h1>Set up an OAuth app for {name}</h1>
 <p class="lead">{fmt(guide["lead"])}</p>
 <p class="soft">{html.escape(origin(guide))}</p>
 <p>{tested}{TAGS["source"]} stated in the linked page &nbsp; {TAGS["estimate"]} our judgment &nbsp; {TAGS["unconfirmed"]} not proven</p>
