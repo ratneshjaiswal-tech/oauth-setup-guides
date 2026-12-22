@@ -1,0 +1,67 @@
+{
+  "slug": "github",
+  "name": "GitHub",
+  "lead": "Easy to register. The wait, if you have one, comes from your customers' GitHub organizations, whose owners may need to approve your app.",
+  "checked": "22 December 2026",
+  "sources": {
+    "create": ["GitHub: creating an OAuth app", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"],
+    "auth": ["GitHub: authorizing OAuth apps", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"],
+    "scopes": ["GitHub: scopes", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps"],
+    "best": ["GitHub: best practices", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app"],
+    "diff": ["GitHub: GitHub Apps and OAuth apps", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"],
+    "limits": ["GitHub: rate limits", "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/rate-limits-for-oauth-apps"],
+    "errors": ["GitHub: authorization errors", "https://docs.github.com/en/apps/oauth-apps/maintaining-oauth-apps/troubleshooting-authorization-request-errors"],
+    "orgs": ["GitHub: organization restrictions", "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"],
+    "composio": ["Composio: GitHub", "https://docs.composio.dev/toolkits/github"],
+    "managed": ["Composio: managed apps", "https://docs.composio.dev/toolkits/managed-auth"],
+    "custom": ["Composio: managed or custom", "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app"]
+  },
+  "facts": [
+    {"label": "Difficulty", "text": "Easy", "status": "estimate"},
+    {"label": "Registering the app", "text": "About 15 minutes", "status": "estimate"},
+    {"label": "Writing the sign-in code", "text": "Half a day to one day if you build it yourself", "status": "estimate"},
+    {"label": "GitHub review", "text": "The setup docs we read describe no review step before users can authorize", "status": "unconfirmed"},
+    {"label": "Customer approval", "text": "An organization's owner may need to approve the app. We found no published time.", "status": "source", "src": ["orgs"]}
+  ],
+  "alert": {
+    "title": "Two dates to plan for",
+    "items": [
+      {"text": "**5 January 2027:** newly registered apps on GitHub.com will only support expiring user tokens. Access tokens last 8 hours, so your code must handle refresh tokens.", "status": "source", "src": ["auth"]},
+      {"text": "**1 February 2027:** GitHub.com will reject redirect URLs that contain a `#` fragment.", "status": "source", "src": ["auth"]}
+    ]
+  },
+  "choose": [
+    {"text": "**Only testing, or launching quickly?** Composio offers a managed GitHub OAuth app that also works in production. You can skip registration, but its provider rate limits are shared.", "status": "source", "src": ["managed"]},
+    {"text": "**Want your own name on the consent screen, custom scopes or separate limits?** Register your own app.", "status": "source", "src": ["custom"]},
+    {"text": "**Need access to selected repositories only, or to act without a user?** Use a GitHub App instead. GitHub generally prefers it to an OAuth app. This guide does not cover its setup.", "status": "source", "src": ["diff"]}
+  ],
+  "steps": [
+    {"title": "Choose who owns the app", "body": ["Use a company organization if a team will maintain it. You need administrative access to that organization."], "status": "source", "src": ["create"]},
+    {"title": "Prepare four details", "body": ["App name, homepage URL, an optional description, and callback URL. Treat them all as public, so don't include internal URLs.", "Using Composio? The callback is `https://backend.composio.dev/api/v1/auth-apps/add`. Confirm it against your auth config."], "status": "source", "src": ["create", "composio"]},
+    {"title": "Register the app", "body": ["Go to Settings, Developer settings, OAuth apps, New OAuth App. Fill in the form. Leave Device Flow off unless you are building a command-line or headless tool. Keep token expiry on if your code can refresh tokens."], "status": "source", "src": ["create", "best"]},
+    {"title": "Save the client ID and secret", "body": ["Generate a client secret and copy it immediately, because it is shown once. Store it on your server or in a key vault, never in shared code."], "status": "source", "src": ["composio", "best"]},
+    {"title": "Ask for the fewest permissions", "body": ["No scope gives read-only access to public information. `repo` gives read and write access to public and private repositories, so request it only if you need it. Composio's default GitHub config includes `repo`; remove scopes your tools don't use."], "status": "source", "src": ["scopes", "composio"]},
+    {"title": "Connect the sign-in flow", "body": ["With Composio, paste the ID and secret into a GitHub auth config. If you build it yourself, send users to GitHub, check `state`, use PKCE, and exchange the returned code within 10 minutes."], "status": "source", "src": ["composio", "auth"]},
+    {"title": "Test two accounts", "body": ["Test a personal account first, then a user whose organization restricts OAuth apps. The second test shows you what business customers may face."], "status": "estimate"}
+  ],
+  "stuck": [
+    {"see": "`redirect_uri_mismatch`", "why": "The redirect URL doesn't match a registered callback.", "do": "Make them match exactly.", "src": ["errors"]},
+    {"see": "Sign-in works, but private organization repositories are missing", "why": "The organization may restrict OAuth apps. This is on by default for new organizations.", "do": "Ask the user to request approval from an organization owner.", "src": ["orgs"]},
+    {"see": "Access stops after 8 hours", "why": "The access token expired.", "do": "Use the refresh token to get a new pair.", "src": ["auth"]},
+    {"see": "Users are asked to authorize again and again", "why": "The app may be signing them in ten times within an hour.", "do": "Store and reuse tokens, and check for a login loop.", "src": ["limits"]},
+    {"see": "`application_suspended`", "why": "GitHub suspended the app for reported abuse, spam or API misuse.", "do": "Contact GitHub Support.", "src": ["errors"]}
+  ],
+  "message": {"title": "Message to send an organization owner", "text": "Hi, I'd like to use [app name] with our GitHub organization. It needs [permissions] so it can [reason]. Could you review its pending OAuth app request in the organization's settings?"},
+  "roles": [
+    ["Draft the app name, description and form answers", "Sign in to GitHub and complete any security check"],
+    ["Suggest the smallest set of scopes", "Approve the permissions and register the app"],
+    ["Write and test the sign-in and refresh code", "Generate the secret and store it safely"],
+    ["Draft the approval request", "Get the organization owner's decision"]
+  ],
+  "unknown": [
+    "Whether GitHub ever reviews an app in special cases. We found no such step in the setup docs, but that does not prove there isn't one.",
+    "How long organization owners usually take to approve.",
+    "Whether the form matches the docs exactly. A real registration would confirm this.",
+    "Whether Composio's setup needs any change for the 5 January rule. Its docs say it refreshes tokens, but the GitHub setup section we read doesn't mention the date."
+  ]
+}

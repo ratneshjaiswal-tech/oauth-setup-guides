@@ -1,0 +1,295 @@
+{
+  "slug": "zoom",
+  "name": "Zoom",
+  "lead": "Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.",
+  "checked": "22 December 2026",
+  "sample": {
+    "pages_read": 9,
+    "claimed": 16,
+    "matched": 16
+  },
+  "sources": {
+    "create": [
+      "Zoom: create an OAuth app",
+      "https://developers.zoom.us/docs/integrations/create/"
+    ],
+    "oauth": [
+      "Zoom: OAuth",
+      "https://developers.zoom.us/docs/integrations/oauth/"
+    ],
+    "review": [
+      "Zoom: review process",
+      "https://developers.zoom.us/docs/distribute/app-review-process/"
+    ],
+    "distribute": [
+      "Zoom: distribution",
+      "https://developers.zoom.us/docs/distribute/"
+    ],
+    "sharing": [
+      "Zoom: sharing beta apps",
+      "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/"
+    ],
+    "limits": [
+      "Zoom: rate limits",
+      "https://developers.zoom.us/docs/api/rate-limits/"
+    ],
+    "time": [
+      "Zoom blog: review time (2022)",
+      "https://developers.zoom.us/blog/how-long-does-app-review-take/"
+    ],
+    "composio": [
+      "Composio: Zoom",
+      "https://docs.composio.dev/toolkits/zoom"
+    ],
+    "managed": [
+      "Composio: managed apps",
+      "https://docs.composio.dev/toolkits/managed-auth"
+    ]
+  },
+  "facts": [
+    {
+      "label": "Difficulty",
+      "text": "Easy inside your own Zoom account. Hard for outside customers.",
+      "status": "estimate"
+    },
+    {
+      "label": "Creating the app",
+      "text": "About 30 minutes",
+      "status": "estimate"
+    },
+    {
+      "label": "Writing the sign-in code",
+      "text": "Half a day to one day if you build it yourself",
+      "status": "estimate"
+    },
+    {
+      "label": "Zoom review",
+      "text": "Needed for public and unlisted apps. A 2022 Zoom post says it responds within 5 business days. That is a first response, not an approval time.",
+      "status": "source",
+      "src": [
+        "review",
+        "time"
+      ]
+    },
+    {
+      "label": "Customer approval",
+      "text": "A customer's Zoom admin may need to allow the app. The pages we read don't explain when.",
+      "status": "unconfirmed"
+    }
+  ],
+  "alert": {
+    "title": "Plan for the security work",
+    "items": [
+      {
+        "text": "**Without Zoom's approval, only people in your own Zoom account can use the app.**",
+        "status": "source",
+        "src": [
+          "sharing"
+        ]
+      },
+      {
+        "text": "**A beta with outside users needs security documents.** These include code and web scan results, a privacy policy and three more documents. Zoom doesn't require this set for Marketplace publication.",
+        "status": "source",
+        "src": [
+          "sharing"
+        ]
+      },
+      {
+        "text": "**An approved beta link lasts 4 weeks.** You can then ask for two extensions of 4 weeks each.",
+        "status": "source",
+        "src": [
+          "sharing"
+        ]
+      }
+    ]
+  },
+  "choose": [
+    {
+      "text": "**Want to launch without your own app?** Composio offers a managed Zoom app. Its rate limits are shared.",
+      "status": "source",
+      "src": [
+        "composio",
+        "managed"
+      ]
+    },
+    {
+      "text": "**Only your own company will use it?** A private app does not need review.",
+      "status": "source",
+      "src": [
+        "review"
+      ]
+    },
+    {
+      "text": "**No user sign-in, only your own account's data?** Create a server-to-server OAuth app instead. This guide does not cover it.",
+      "status": "source",
+      "src": [
+        "create"
+      ]
+    },
+    {
+      "text": "**Want your own name on the consent screen for customers?** Create your own app and follow every step below.",
+      "status": "source",
+      "src": [
+        "composio"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check your Zoom role",
+      "body": [
+        "You must be the account owner, an admin, or have the Zoom for developers role. If you can't see Developer in the Marketplace menu, ask your admin for that role."
+      ],
+      "status": "source",
+      "src": [
+        "create"
+      ]
+    },
+    {
+      "title": "Create a General app",
+      "body": [
+        "In the Zoom App Marketplace, open Developer, then Develop, Build an app, General app, Create."
+      ],
+      "status": "source",
+      "src": [
+        "create"
+      ]
+    },
+    {
+      "title": "Choose who manages it",
+      "body": [
+        "Choose User-managed if each person connects their own account. Choose Admin-managed if an admin installs it for the account. Decide early, because this changes which scopes and features you can use."
+      ],
+      "status": "source",
+      "src": [
+        "create"
+      ]
+    },
+    {
+      "title": "Add the redirect URL and save the credentials",
+      "body": [
+        "On Basic Info, add the redirect URL and the allow list. Development and production have different credentials, so label them and keep both secrets on your server.",
+        "Using Composio? Enter `https://backend.composio.dev/api/v1/auth-apps/add`."
+      ],
+      "status": "source",
+      "src": [
+        "create",
+        "composio"
+      ]
+    },
+    {
+      "title": "Add the fewest scopes",
+      "body": [
+        "Zoom adds no scopes for you. Add only what you use and explain why each one is needed, because Zoom's security team can reject a scope.",
+        "Composio's default list covers meetings, webinars, recordings and more. Remove what you don't need."
+      ],
+      "status": "source",
+      "src": [
+        "create",
+        "composio"
+      ]
+    },
+    {
+      "title": "Test in your own account",
+      "body": [
+        "On Local Test, choose Add App Now, then Allow. Access tokens last one hour and refresh tokens last 90 days. Always save the newest refresh token."
+      ],
+      "status": "source",
+      "src": [
+        "create",
+        "oauth"
+      ]
+    },
+    {
+      "title": "Prepare what customers and reviewers need",
+      "body": [
+        "Publish terms of use, a privacy policy, help pages and a support address. Complete the Technical Design section, which explains how the app is built and handles data."
+      ],
+      "status": "source",
+      "src": [
+        "distribute",
+        "review"
+      ]
+    },
+    {
+      "title": "Submit for review",
+      "body": [
+        "Choose public, or unlisted if you don't want it shown to everyone. Zoom checks the listing, tests the app, then runs a security review. If it doesn't pass, you get a report, fix the issues and resubmit."
+      ],
+      "status": "source",
+      "src": [
+        "review",
+        "distribute"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "see": "The Developer link is missing",
+      "why": "Your account doesn't have developer permission.",
+      "do": "Ask your Zoom admin for the Zoom for developers role.",
+      "src": [
+        "create"
+      ]
+    },
+    {
+      "see": "People outside your company can't add the app",
+      "why": "It is still private or in beta.",
+      "do": "Select Request to Share, or submit it for review.",
+      "src": [
+        "sharing"
+      ]
+    },
+    {
+      "see": "New beta users can't add the app after 4 weeks",
+      "why": "The sharing period ended. Existing users keep access.",
+      "do": "Select Request Extension.",
+      "src": [
+        "sharing"
+      ]
+    },
+    {
+      "see": "Access stops after 1 hour",
+      "why": "The access token expired.",
+      "do": "Refresh it. If the refresh token has also expired, ask the user to sign in again.",
+      "src": [
+        "oauth"
+      ]
+    },
+    {
+      "see": "HTTP 429",
+      "why": "The customer's account passed a rate limit. All apps on that account share it.",
+      "do": "Wait, retry and make fewer requests.",
+      "src": [
+        "limits"
+      ]
+    }
+  ],
+  "message": {
+    "title": "Message to send your Zoom admin",
+    "text": "Hi, I'm building [app name], which connects to Zoom so it can [reason]. Could you give my account the Zoom for developers role so I can create and test it?"
+  },
+  "roles": [
+    [
+      "Suggest the smallest set of scopes and explain each one",
+      "Sign in to Zoom and create the app"
+    ],
+    [
+      "Write and test the sign-in and refresh code",
+      "Store both client secrets safely"
+    ],
+    [
+      "Draft the technical design answers and policies",
+      "Check they are true for your company and publish them"
+    ],
+    [
+      "Run or explain security scans on your code",
+      "Submit the app and answer Zoom's reviewers"
+    ]
+  ],
+  "unknown": [
+    "How long full approval takes. Zoom's 5 business days covers the first response, comes from 2022, and the current review page only says that the time varies.",
+    "When a customer's Zoom admin must approve an app first.",
+    "Whether every screen matches the docs. We have not created a test app."
+  ]
+}

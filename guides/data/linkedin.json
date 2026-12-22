@@ -1,0 +1,65 @@
+{
+  "slug": "linkedin",
+  "name": "LinkedIn",
+  "lead": "Signing people in and posting for them is self-service. Managing company pages needs LinkedIn's approval, in two stages.",
+  "checked": "22 December 2026",
+  "sources": {
+    "access": ["LinkedIn: getting access", "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"],
+    "auth": ["LinkedIn: OAuth", "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"],
+    "refresh": ["LinkedIn: refresh tokens", "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens"],
+    "review": ["LinkedIn: Community Management review", "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"],
+    "limits": ["LinkedIn: restricted uses", "https://learn.microsoft.com/en-us/linkedin/marketing/restricted-use-cases"],
+    "create": ["LinkedIn Help: create an app", "https://www.linkedin.com/help/linkedin/answer/a1667239"],
+    "verify": ["LinkedIn Help: verify an app", "https://www.linkedin.com/help/linkedin/answer/a1665329"],
+    "composio": ["Composio: LinkedIn", "https://docs.composio.dev/toolkits/linkedin"]
+  },
+  "facts": [
+    {"label": "Difficulty", "text": "Easy for sign-in and personal posts. Hard for company pages, ads, sales or hiring data.", "status": "estimate"},
+    {"label": "Creating the app", "text": "About 20 minutes if you already have a LinkedIn Page", "status": "estimate"},
+    {"label": "Writing the sign-in code", "text": "Half a day to one day if you build it yourself", "status": "estimate"},
+    {"label": "LinkedIn review", "text": "No special approval for sign-in and personal posts. Most other permissions need explicit approval.", "status": "source", "src": ["access"]},
+    {"label": "Review time", "text": "We found no published time for Community Management review", "status": "unconfirmed"}
+  ],
+  "alert": {
+    "title": "Three things that surprise people",
+    "items": [
+      {"text": "**The LinkedIn Page is permanent.** You cannot move an app to a different Page later.", "status": "source", "src": ["create"]},
+      {"text": "**A rejected Community Management app can't reapply.** You must create a new app and start again.", "status": "source", "src": ["review"]},
+      {"text": "**Access lasts 60 days.** Automatic refresh tokens are available only to a limited set of partners, so most apps must send users through sign-in again.", "status": "source", "src": ["auth", "refresh"]}
+    ]
+  },
+  "choose": [
+    {"text": "**Want to try it quickly?** Composio offers a managed LinkedIn app. Its shared rate limits are strict, and Composio recommends your own app for production.", "status": "source", "src": ["composio"]},
+    {"text": "**Need sign-in, or posting as a person?** Create an app and add the self-service products. Steps 1 to 6 are enough.", "status": "source", "src": ["access"]},
+    {"text": "**Need to manage a company page?** Also complete step 7. This is open only to registered legal organizations with a commercial use. Its member data cannot be used for sales or recruiting.", "status": "source", "src": ["review", "limits"]}
+  ],
+  "steps": [
+    {"title": "Choose the LinkedIn Page", "body": ["Use the Page of the company that will publish the app. If you don't have one, create it from the app form."], "status": "source", "src": ["create"]},
+    {"title": "Create the app", "body": ["At `developer.linkedin.com`, open My apps and select Create app. Add the name, Page, privacy policy and logo.", "For Community Management access, don't use LinkedIn or Microsoft names or logos."], "status": "source", "src": ["create", "review"]},
+    {"title": "Ask the Page's super admin to verify it", "body": ["Generate the verification link in the app's Settings and send it to the super admin. They have 30 days to respond."], "status": "source", "src": ["verify"]},
+    {"title": "Add the products you need", "body": ["In the Products tab, add Sign in with LinkedIn for `openid`, `profile` and `email`. Add Share on LinkedIn for `w_member_social`.", "Composio's setup steps don't mention this tab, although its default scopes depend on these products."], "status": "source", "src": ["access", "composio"]},
+    {"title": "Add the redirect URL and save the credentials", "body": ["Both are in the Auth tab. Use a full HTTPS address without `#`.", "Using Composio? Enter `https://backend.composio.dev/api/v1/auth-apps/add`."], "status": "source", "src": ["auth", "composio"]},
+    {"title": "Connect and test", "body": ["With Composio, paste the credentials into a LinkedIn auth config. If you build it yourself, check `state` and use the returned code immediately.", "Plan a reminder before day 60. If the user is still signed in to LinkedIn and the token is active, they skip the consent screen."], "status": "source", "src": ["composio", "auth"]},
+    {"title": "For company pages, apply for Community Management", "body": ["Apply for Development access with a business email, legal name, registered address, website and privacy policy. Personal email addresses are not accepted.", "After you build the feature, apply for Standard access with a screen recording and test login."], "status": "source", "src": ["review"]}
+  ],
+  "stuck": [
+    {"see": "\"Invalid scope\"", "why": "Your app does not have that permission.", "do": "Check the Auth tab for available scopes and add the matching product.", "src": ["auth"]},
+    {"see": "\"Redirect_uri doesn't match\"", "why": "The address differs from the one in the Auth tab.", "do": "Make both addresses the same.", "src": ["auth"]},
+    {"see": "Access stops after 60 days", "why": "The access token expired.", "do": "Send the user through sign-in again.", "src": ["auth"]},
+    {"see": "HTTP 429 with Composio's managed app", "why": "Many developers share its limits.", "do": "Use your own LinkedIn app.", "src": ["composio"]},
+    {"see": "Community Management request rejected", "why": "The use case, organization, email or Page may not meet the rules.", "do": "Fix the cause, create a new app and apply again.", "src": ["review"]}
+  ],
+  "message": {"title": "Message to send the Page's super admin", "text": "Hi, I'm building [app name] for [company]. LinkedIn needs a Page super admin to verify it. Could you open this link and approve it within 30 days? [verification link]"},
+  "roles": [
+    ["Match your feature to the right LinkedIn product", "Choose the Page, because it is permanent"],
+    ["Draft the app details and access request", "Sign in, accept LinkedIn's terms and create the app"],
+    ["Write and test the sign-in code and reminders", "Get the super admin to verify the app"],
+    ["Check your idea against LinkedIn's restricted uses", "Provide true company details, record the demo and submit"]
+  ],
+  "unknown": [
+    "How long LinkedIn's reviews take.",
+    "Whether self-service products work before the super admin verifies the app.",
+    "Whether every screen matches the docs. Some LinkedIn Help pages are old, and we have not created a test app.",
+    "The review steps for LinkedIn's ads, sales and hiring programs. This guide does not cover them."
+  ]
+}

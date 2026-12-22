@@ -1,0 +1,65 @@
+{
+  "slug": "slack",
+  "name": "Slack",
+  "lead": "Quick for your own workspace. If you sell your product to other companies, plan for a Slack Marketplace review that can take about three months.",
+  "checked": "22 December 2026",
+  "sources": {
+    "dist": ["Slack: distribution", "https://docs.slack.dev/app-management/distribution"],
+    "oauth": ["Slack: OAuth", "https://docs.slack.dev/authentication/installing-with-oauth"],
+    "review": ["Slack: review process", "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"],
+    "rules": ["Slack: Marketplace rules", "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements"],
+    "limits": ["Slack: rate limits", "https://docs.slack.dev/apis/web-api/rate-limits"],
+    "terms": ["Slack: API terms", "https://slack.com/terms-of-service/api"],
+    "composio": ["Composio: Slack", "https://docs.composio.dev/toolkits/slack"],
+    "managed": ["Composio: managed apps", "https://docs.composio.dev/toolkits/managed-auth"]
+  },
+  "facts": [
+    {"label": "Difficulty", "text": "Easy for your own workspace. Hard for a commercial product.", "status": "estimate"},
+    {"label": "Creating the app", "text": "About 20 minutes", "status": "estimate"},
+    {"label": "Writing the install flow", "text": "Half a day to one day if you build it yourself", "status": "estimate"},
+    {"label": "Slack review", "text": "None for your own workspace. For the Marketplace: up to 10 business days for the first check, then up to 10 weeks for testing.", "status": "source", "src": ["review"]},
+    {"label": "Customer approval", "text": "Some workspaces need an admin to approve each app, or allow only Marketplace apps. No time is published.", "status": "source", "src": ["dist"]}
+  ],
+  "alert": {
+    "title": "Check this before you sell",
+    "items": [
+      {"text": "**Paid products need permission.** Slack's terms don't allow commercial distribution without a separate agreement. This includes a free Slack app that connects to a paid product. For most apps, the route is the Marketplace.", "status": "source", "src": ["terms"]},
+      {"text": "**You need 10 active workspaces before you can submit.** Each must have been used in the past 28 days. Slack suggests unlisted distribution for early pilots, so start finding pilot customers early.", "status": "source", "src": ["review", "dist"]}
+    ]
+  },
+  "choose": [
+    {"text": "**Only your own team will use it?** Create an app in your workspace. It needs no distribution or Marketplace review.", "status": "source", "src": ["dist"]},
+    {"text": "**Want to launch without creating an app?** Composio has a managed Slack app that Slack has approved. It does not receive four message triggers, so check this if your product reacts to new messages.", "status": "source", "src": ["managed"]},
+    {"text": "**Want your own name, scopes or message triggers for customers?** Create your own app and follow every step below.", "status": "source", "src": ["managed"]}
+  ],
+  "steps": [
+    {"title": "Create the app", "body": ["Go to `api.slack.com/apps`, choose Create New App, then From scratch. Enter a name and pick your workspace."], "status": "source", "src": ["composio"]},
+    {"title": "Add the redirect URL", "body": ["Add it under OAuth & Permissions. It must use HTTPS and cannot contain `#`.", "Using Composio? Enter `https://backend.composio.dev/api/v1/auth-apps/add` and confirm it against your auth config."], "status": "source", "src": ["oauth", "composio"]},
+    {"title": "Choose the fewest scopes", "body": ["If the app only sends messages, `chat:write` may be enough. Composio's Slack toolkit acts as the user, so add its scopes under User Token Scopes.", "Avoid `search:read` if you plan to list the app. Composio requests it by default, but Slack does not accept it in the Marketplace."], "status": "source", "src": ["composio", "review"]},
+    {"title": "Save the credentials", "body": ["Copy the client ID and client secret from Basic Information. Keep the secret on your server."], "status": "source", "src": ["composio"]},
+    {"title": "Connect and test in your workspace", "body": ["With Composio, paste the credentials into a Slack auth config. If you build it yourself, check `state` and exchange the returned code within 10 minutes."], "status": "source", "src": ["composio", "oauth"]},
+    {"title": "Open it to pilot customers", "body": ["Under Manage Distribution, complete the checklist and select Activate Public Distribution. Publish a privacy policy and user agreement. If the pilot connects to a paid product, check Slack's commercial terms first."], "status": "source", "src": ["dist", "terms"]},
+    {"title": "Submit to the Marketplace", "body": ["Prepare test accounts and a video showing installation, setup, normal use and uninstalling. If your app uses AI, disclose the model and how data is kept.", "In the first check, each resubmission puts you at the back of the queue. Get it right before you send it."], "status": "source", "src": ["review", "rules"]}
+  ],
+  "stuck": [
+    {"see": "\"This app isn't listed in the Slack Marketplace\"", "why": "The customer's workspace blocks unlisted apps.", "do": "Ask an admin to change the setting, or use an approved app.", "src": ["composio"]},
+    {"see": "Slack asks the user to submit a request", "why": "The workspace requires admin approval.", "do": "Send the admin the message below.", "src": ["composio"]},
+    {"see": "Reading channel history is very slow", "why": "Unlisted apps in customer workspaces get about 1 request a minute and 15 messages per request.", "do": "Read less history, or get Marketplace approval.", "src": ["limits"]},
+    {"see": "HTTP 429", "why": "You passed a rate limit.", "do": "Wait for the number of seconds in the `Retry-After` header.", "src": ["limits"]},
+    {"see": "Redirect URI mismatch", "why": "The redirect URL is missing or different in Slack.", "do": "Update it under OAuth & Permissions.", "src": ["composio"]}
+  ],
+  "message": {"title": "Message to send a workspace admin", "text": "Hi, I'd like to connect [app name] to our Slack workspace. It needs [permissions] so it can [reason]. Could you review the pending app request? Here is its privacy policy: [link]."},
+  "roles": [
+    ["Draft the app settings and scope list", "Sign in to Slack and create the app"],
+    ["Write and test the install code", "Store the client secret safely"],
+    ["Check your plan against Slack's rules", "Decide whether your product counts as commercial"],
+    ["Draft the listing, test steps and video script", "Find 10 pilot workspaces, record the video and submit"]
+  ],
+  "unknown": [
+    "Whether you also need 20 monthly active users. Slack's review guide asks only for 10 active workspaces, but its Marketplace rules also mention 20 users. Plan for both.",
+    "Whether using Composio's approved Slack app covers your own product's commercial distribution. Ask Composio or Slack before you sell.",
+    "The current review wait. Slack shows an estimate on the app's submission page, which we have not opened.",
+    "How long workspace admins usually take to approve.",
+    "Whether every screen matches the docs. We have not created a test app."
+  ]
+}

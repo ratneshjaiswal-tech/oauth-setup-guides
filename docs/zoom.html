@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom OAuth app setup guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a href="index.html">All guides</a><button type="button" id="copy">Copy link</button></nav>
+<article data-slug="zoom">
+<h1>Set up a Zoom OAuth app</h1>
+<p class="lead">Quick to build for your own Zoom account. To let outside customers use it, plan for a Zoom review with a security check.</p>
+<p class="soft">Sample prepared on 22 December 2026 with an AI assistant. The website&#x27;s live agent did not write it. The agent&#x27;s checking code matched 16 of 16 sourced statements to text on 9 saved pages. No step has been tested.</p>
+<p><span class="tag src">Source</span> stated in the linked page &nbsp; <span class="tag est">Estimate</span> our judgment &nbsp; <span class="tag unk">Unconfirmed</span> not proven</p>
+<dl>
+<dt>Difficulty</dt><dd>Easy inside your own Zoom account. Hard for outside customers. <span class="tag est">Estimate</span> </dd>
+<dt>Creating the app</dt><dd>About 30 minutes <span class="tag est">Estimate</span> </dd>
+<dt>Writing the sign-in code</dt><dd>Half a day to one day if you build it yourself <span class="tag est">Estimate</span> </dd>
+<dt>Zoom review</dt><dd>Needed for public and unlisted apps. A 2022 Zoom post says it responds within 5 business days. That is a first response, not an approval time. <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/app-review-process/">Zoom: review process</a>, <a href="https://developers.zoom.us/blog/how-long-does-app-review-take/">Zoom blog: review time (2022)</a></dd>
+<dt>Customer approval</dt><dd>A customer's Zoom admin may need to allow the app. The pages we read don't explain when. <span class="tag unk">Unconfirmed</span> </dd>
+</dl>
+<div class="alert"><h3>Plan for the security work</h3><p><b>Without Zoom's approval, only people in your own Zoom account can use the app.</b> <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/">Zoom: sharing beta apps</a></p>
+<p><b>A beta with outside users needs security documents.</b> These include code and web scan results, a privacy policy and three more documents. Zoom doesn't require this set for Marketplace publication. <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/">Zoom: sharing beta apps</a></p>
+<p><b>An approved beta link lasts 4 weeks.</b> You can then ask for two extensions of 4 weeks each. <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/">Zoom: sharing beta apps</a></p></div>
+<h2>First, do you need your own app?</h2>
+<ul>
+<li><b>Want to launch without your own app?</b> Composio offers a managed Zoom app. Its rate limits are shared. <span class="tag src">Source</span> <a href="https://docs.composio.dev/toolkits/zoom">Composio: Zoom</a>, <a href="https://docs.composio.dev/toolkits/managed-auth">Composio: managed apps</a></li>
+<li><b>Only your own company will use it?</b> A private app does not need review. <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/app-review-process/">Zoom: review process</a></li>
+<li><b>No user sign-in, only your own account's data?</b> Create a server-to-server OAuth app instead. This guide does not cover it. <span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a></li>
+<li><b>Want your own name on the consent screen for customers?</b> Create your own app and follow every step below. <span class="tag src">Source</span> <a href="https://docs.composio.dev/toolkits/zoom">Composio: Zoom</a></li>
+</ul>
+<h2>Steps</h2>
+<p class="soft">Ticks are saved in this browser only.</p>
+<ol class="steps">
+<li><input type="checkbox" id="s1"><div><h3><label for="s1">1. Check your Zoom role</label></h3><p>You must be the account owner, an admin, or have the Zoom for developers role. If you can't see Developer in the Marketplace menu, ask your admin for that role.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a></div></li>
+<li><input type="checkbox" id="s2"><div><h3><label for="s2">2. Create a General app</label></h3><p>In the Zoom App Marketplace, open Developer, then Develop, Build an app, General app, Create.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a></div></li>
+<li><input type="checkbox" id="s3"><div><h3><label for="s3">3. Choose who manages it</label></h3><p>Choose User-managed if each person connects their own account. Choose Admin-managed if an admin installs it for the account. Decide early, because this changes which scopes and features you can use.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a></div></li>
+<li><input type="checkbox" id="s4"><div><h3><label for="s4">4. Add the redirect URL and save the credentials</label></h3><p>On Basic Info, add the redirect URL and the allow list. Development and production have different credentials, so label them and keep both secrets on your server.</p><p>Using Composio? Enter <code>https://backend.composio.dev/api/v1/auth-apps/add</code>.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a>, <a href="https://docs.composio.dev/toolkits/zoom">Composio: Zoom</a></div></li>
+<li><input type="checkbox" id="s5"><div><h3><label for="s5">5. Add the fewest scopes</label></h3><p>Zoom adds no scopes for you. Add only what you use and explain why each one is needed, because Zoom's security team can reject a scope.</p><p>Composio's default list covers meetings, webinars, recordings and more. Remove what you don't need.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a>, <a href="https://docs.composio.dev/toolkits/zoom">Composio: Zoom</a></div></li>
+<li><input type="checkbox" id="s6"><div><h3><label for="s6">6. Test in your own account</label></h3><p>On Local Test, choose Add App Now, then Allow. Access tokens last one hour and refresh tokens last 90 days. Always save the newest refresh token.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a>, <a href="https://developers.zoom.us/docs/integrations/oauth/">Zoom: OAuth</a></div></li>
+<li><input type="checkbox" id="s7"><div><h3><label for="s7">7. Prepare what customers and reviewers need</label></h3><p>Publish terms of use, a privacy policy, help pages and a support address. Complete the Technical Design section, which explains how the app is built and handles data.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/">Zoom: distribution</a>, <a href="https://developers.zoom.us/docs/distribute/app-review-process/">Zoom: review process</a></div></li>
+<li><input type="checkbox" id="s8"><div><h3><label for="s8">8. Submit for review</label></h3><p>Choose public, or unlisted if you don't want it shown to everyone. Zoom checks the listing, tests the app, then runs a security review. If it doesn't pass, you get a report, fix the issues and resubmit.</p><span class="tag src">Source</span> <a href="https://developers.zoom.us/docs/distribute/app-review-process/">Zoom: review process</a>, <a href="https://developers.zoom.us/docs/distribute/">Zoom: distribution</a></div></li>
+</ol>
+<h2>If you get stuck</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
+<tr><td>The Developer link is missing</td><td>Your account doesn't have developer permission.</td><td>Ask your Zoom admin for the Zoom for developers role. <a href="https://developers.zoom.us/docs/integrations/create/">Zoom: create an OAuth app</a></td></tr>
+<tr><td>People outside your company can't add the app</td><td>It is still private or in beta.</td><td>Select Request to Share, or submit it for review. <a href="https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/">Zoom: sharing beta apps</a></td></tr>
+<tr><td>New beta users can't add the app after 4 weeks</td><td>The sharing period ended. Existing users keep access.</td><td>Select Request Extension. <a href="https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/">Zoom: sharing beta apps</a></td></tr>
+<tr><td>Access stops after 1 hour</td><td>The access token expired.</td><td>Refresh it. If the refresh token has also expired, ask the user to sign in again. <a href="https://developers.zoom.us/docs/integrations/oauth/">Zoom: OAuth</a></td></tr>
+<tr><td>HTTP 429</td><td>The customer's account passed a rate limit. All apps on that account share it.</td><td>Wait, retry and make fewer requests. <a href="https://developers.zoom.us/docs/api/rate-limits/">Zoom: rate limits</a></td></tr>
+</table></div>
+<h3 class="gap">Message to send your Zoom admin</h3>
+<p>"Hi, I'm building [app name], which connects to Zoom so it can [reason]. Could you give my account the Zoom for developers role so I can create and test it?"</p>
+<h2>Who does what</h2>
+<div class="scroll"><table>
+<tr><th>An agent can</th><th>You need to</th></tr>
+<tr><td>Suggest the smallest set of scopes and explain each one</td><td>Sign in to Zoom and create the app</td></tr>
+<tr><td>Write and test the sign-in and refresh code</td><td>Store both client secrets safely</td></tr>
+<tr><td>Draft the technical design answers and policies</td><td>Check they are true for your company and publish them</td></tr>
+<tr><td>Run or explain security scans on your code</td><td>Submit the app and answer Zoom's reviewers</td></tr>
+</table></div>
+<p class="soft gap">This split is our recommendation. We have not tested an agent on Zoom's setup screens.</p>
+<h2>What we still don't know</h2>
+<ul>
+<li>How long full approval takes. Zoom's 5 business days covers the first response, comes from 2022, and the current review page only says that the time varies.</li>
+<li>When a customer's Zoom admin must approve an app first.</li>
+<li>Whether every screen matches the docs. We have not created a test app.</li>
+</ul>
+</article>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

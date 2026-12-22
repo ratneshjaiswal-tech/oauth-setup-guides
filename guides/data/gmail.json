@@ -1,0 +1,67 @@
+{
+  "slug": "gmail",
+  "name": "Gmail",
+  "lead": "The permission you choose decides the wait. Google estimates 10 business days to verify an app that only sends email, and 6 weeks for one that reads it.",
+  "checked": "22 December 2026",
+  "sources": {
+    "scopes": ["Google: Gmail scopes", "https://developers.google.com/workspace/gmail/api/auth/scopes"],
+    "faq": ["Google: verification FAQ", "https://support.google.com/cloud/answer/13463817?hl=en"],
+    "restricted": ["Google: restricted scopes", "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"],
+    "audience": ["Google: app audience", "https://support.google.com/cloud/answer/15549945?hl=en"],
+    "unverified": ["Google: unverified apps", "https://support.google.com/cloud/answer/7454865?hl=en"],
+    "assess": ["Google: security assessment", "https://support.google.com/cloud/answer/13465431?hl=en"],
+    "tokens": ["Google: OAuth", "https://developers.google.com/identity/protocols/oauth2"],
+    "policy": ["Google: Workspace data policy", "https://developers.google.com/workspace/workspace-api-user-data-developer-policy"],
+    "composio": ["Composio: Gmail", "https://docs.composio.dev/toolkits/gmail"]
+  },
+  "facts": [
+    {"label": "Difficulty", "text": "Medium for sending only. Hard for reading email.", "status": "estimate"},
+    {"label": "Setting up for testing", "text": "About 45 minutes", "status": "estimate"},
+    {"label": "Google review", "text": "Brand check: 2 to 3 business days. Sending only: 10 business days. Reading: 6 weeks. Google does not guarantee these times.", "status": "source", "src": ["faq"]},
+    {"label": "Security assessment", "text": "Needed every year if your servers can access restricted Gmail data. You agree the cost with an outside assessor.", "status": "source", "src": ["restricted", "faq"]},
+    {"label": "Customer approval", "text": "A company's Google Workspace admin may also control which apps can connect.", "status": "source", "src": ["audience"]}
+  ],
+  "alert": {
+    "title": "Choose the permission first",
+    "items": [
+      {"text": "**`gmail.send` is sensitive.** It can send email but not read it.", "status": "source", "src": ["scopes"]},
+      {"text": "**`gmail.readonly`, `gmail.compose` and `gmail.modify` are restricted.** They need the longer review.", "status": "source", "src": ["scopes"]},
+      {"text": "**Composio's default is full mailbox access,** which is also restricted. Change it if you only need to send.", "status": "source", "src": ["composio"]}
+    ]
+  },
+  "choose": [
+    {"text": "**Want to try it quickly?** Composio offers a managed Gmail app, so you can skip the Google setup.", "status": "source", "src": ["composio"]},
+    {"text": "**Only your own company will use it?** An Internal app in your Google Workspace organization does not need verification. An admin may still need to allow it.", "status": "source", "src": ["restricted"]},
+    {"text": "**Want your own name, quota or scopes for the public?** Create your own app and follow every step below.", "status": "source", "src": ["composio"]}
+  ],
+  "steps": [
+    {"title": "Write down what the app does with email", "body": ["Choose the narrowest scope that supports it. Google must also approve the use case. Its policy covers email clients, backup and productivity tools, among others."], "status": "source", "src": ["scopes", "policy"]},
+    {"title": "Create a project and enable the Gmail API", "body": ["Use Google Cloud console, APIs & Services, Library. Google recommends separate projects for testing and production."], "status": "source", "src": ["composio", "restricted"]},
+    {"title": "Fill in Branding and Audience", "body": ["Add the app name and contact emails. Choose External if people outside your company will use it, then add your test users."], "status": "source", "src": ["composio"]},
+    {"title": "Add scopes and create the client", "body": ["Add scopes under Data Access. Create a Web application client and save its ID and secret.", "Using Composio? Set the redirect URI to `https://backend.composio.dev/api/v1/auth-apps/add`."], "status": "source", "src": ["composio"]},
+    {"title": "Connect and test", "body": ["You can add up to 100 test users. Their access expires after 7 days, so they will need to reconnect."], "status": "source", "src": ["audience"]},
+    {"title": "Prepare the review material", "body": ["You need a public home page, a privacy policy on the same domain, and proof that you own the domain in Search Console.", "Record an unlisted YouTube video in English that shows the consent screen and how each permission is used."], "status": "source", "src": ["restricted"]},
+    {"title": "Publish and submit for verification", "body": ["Publish the app and complete the brand check first. Then submit your scopes with an explanation of why narrower ones won't work.", "Publishing alone does not verify the app."], "status": "source", "src": ["restricted", "composio"]},
+    {"title": "Complete the security assessment, if required", "body": ["This is the last stage for restricted scopes. Wait for Google to contact you before you start it."], "status": "source", "src": ["assess"]}
+  ],
+  "stuck": [
+    {"see": "\"Unverified app\" warning", "why": "Verification isn't finished, or your code asks for a scope you didn't declare.", "do": "Match the scopes in both places and complete verification.", "src": ["unverified"]},
+    {"see": "New users can't connect after about 100 people", "why": "Unverified apps have a lifetime limit of 100 new users.", "do": "Get verified. The limit cannot be reset.", "src": ["audience"]},
+    {"see": "Test users are disconnected after a week", "why": "Access expires after 7 days in Testing.", "do": "Reconnect them, or publish when you are ready.", "src": ["audience"]},
+    {"see": "A user's connection stops after a password change", "why": "This can cancel a refresh token that has Gmail scopes.", "do": "Ask the user to connect again.", "src": ["tokens"]},
+    {"see": "\"Gmail API has not been used in project\"", "why": "The Gmail API is not enabled.", "do": "Enable it, wait a few minutes and retry.", "src": ["composio"]}
+  ],
+  "message": {"title": "Draft explanation for Google's reviewers", "text": "[App name] helps users [task]. It uses [scope] to [specific action the user sees]. We considered [narrower scope], but it does not allow [required action]. We use Gmail data only for this feature and do not use it to train general AI models."},
+  "roles": [
+    ["Recommend the narrowest scope", "Decide what the product really needs"],
+    ["List the exact values for each screen", "Sign in to Google Cloud and create the project"],
+    ["Draft the privacy policy, explanation and video script", "Check they are true, prove domain ownership and record the video"],
+    ["Compare your code's scopes with your settings", "Submit, answer Google's emails and pay any assessor"]
+  ],
+  "unknown": [
+    "The total time. Google's FAQ says 6 weeks for restricted scopes, another page says several weeks, and a third says verification might take several months.",
+    "The security assessment's cost. Google says you agree it directly with the assessor.",
+    "Whether a particular AI agent will be accepted. Google decides case by case.",
+    "Whether every screen matches the docs. We have not created a test project."
+  ]
+}
